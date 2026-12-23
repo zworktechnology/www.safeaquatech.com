@@ -75,13 +75,29 @@
     // Category chips (products, blog)
     $$('.chips').forEach(function (chips) {
         var items = $$('[data-cat]', document.getElementById(chips.dataset.for));
-        var pick = function (cat) {
-            $$('button', chips).forEach(function (b) { b.setAttribute('aria-pressed', b.value === cat); });
-            items.forEach(function (i) { i.hidden = cat !== 'all' && i.dataset.cat !== cat; });
+        var tabs = $$('button', chips), list = document.getElementById(chips.dataset.for);
+        // Park the highlight under the chosen tab and keep that tab in view
+        var mark = function () {
+            var on = tabs.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+            if (!on) return;
+            chips.style.setProperty('--x', on.offsetLeft + 'px');
+            chips.style.setProperty('--w', on.offsetWidth + 'px');
+            chips.scrollTo({ left: on.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
         };
+        var pick = function (cat) {
+            tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.value === cat); });
+            items.forEach(function (i) { i.hidden = cat !== 'all' && i.dataset.cat !== cat; });
+            mark();
+        };
+        new ResizeObserver(mark).observe(chips);
+        if (document.fonts) document.fonts.ready.then(mark);
         chips.addEventListener('click', function (e) {
             var b = e.target.closest('button');
-            if (b) pick(b.value);
+            if (!b) return;
+            pick(b.value);
+            // Far down the page, go back to where the results start
+            var under = chips.getBoundingClientRect().bottom + 20, top = list.getBoundingClientRect().top;
+            if (top < under) window.scrollBy({ top: top - under, behavior: 'instant' });
         });
         var fromHash = function () {
             var m = location.hash.match(/^#cat-(.+)$/);

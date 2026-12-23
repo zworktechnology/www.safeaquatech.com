@@ -303,7 +303,7 @@ div.video { border-radius: 0; }
 .service a:focus-visible::after { outline: 3px solid var(--azure); outline-offset: -5px; }
 .service a .icon { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--ice); transition: background-color .3s, color .3s; }
 /* Hover: water rises through the card and the product comes forward */
-.service::before {
+.service::before, .product::before {
     content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 200%; height: calc(100% + 60px);
     background: linear-gradient(#1583d6, var(--azure-dark) 45%, var(--navy));
     --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C50 -4 150 -4 200 12S350 28 400 12V24H0Z'/%3E%3C/svg%3E");
@@ -315,30 +315,39 @@ div.video { border-radius: 0; }
 .service img { transition: scale .7s var(--ease); }
 .service a .icon { transition: background-color .4s, color .4s, translate .5s var(--ease); }
 @media (hover: hover) {
-    .service:hover { box-shadow: 0 30px 54px -18px rgb(11 20 87 / .5); }
-    .service:hover::before { transform: translate(-50%, -45px); }
-    .service:hover :is(h2, a) { color: var(--white); }
-    .service:hover p { color: #dcebfa; }
+    :is(.service, .product):hover { box-shadow: 0 30px 54px -18px rgb(11 20 87 / .5); }
+    :is(.service, .product):hover::before { transform: translate(-50%, -45px); }
+    :is(.service, .product):hover :is(h2, a) { color: var(--white); }
+    :is(.service, .product):hover p { color: #dcebfa; }
     .service:hover img { scale: 1.03; }
+    .product:hover .pic img { scale: 1.06; }
+    .product:hover a .icon { color: var(--white); background: #12813f; }
     .service:hover a .icon { color: var(--navy); background: var(--white); translate: 4px 0; }
 }
 .service:active { scale: .985; }
 .service:target { outline: 3px solid var(--azure); outline-offset: 4px; }
 
 /* Filters and products */
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem clamp(1.25rem, 3vw, 2.75rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.chips button { min-height: 46px; padding: .5rem 0; border: 0; border-bottom: 1px solid transparent; font: 400 1.25rem/1.2 var(--serif); color: var(--text); background: none; cursor: pointer; transition: color .3s, border-color .3s; }
-.chips button:hover { color: var(--azure-dark); }
-.chips button[aria-pressed="true"] { color: var(--navy); border-color: var(--navy); }
-.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; }
-.product { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem 2rem; text-align: center; box-shadow: 0 0 0 1px var(--line); transition: background-color .5s; }
-.product:hover { background: var(--mist); }
-.product .pic { display: grid; place-items: center; width: 100%; height: 290px; overflow: hidden; }
-.product .pic img { width: auto; height: 350px; max-width: none; transition: translate .7s var(--ease); }
-.product:hover .pic img { translate: 0 -8px; }
-.product h2 { margin-top: 1rem; font-size: 1.35rem; line-height: 1.25; letter-spacing: 0; }
-.product p { margin-block: .3rem 1rem; font-size: 1rem; }
-.product .link { margin-top: auto; }
+.chips { position: sticky; z-index: 10; top: 104px; display: flex; gap: .25rem; width: fit-content; max-width: 100%; margin: 0 auto clamp(2rem, 4vw, 3rem); padding: .4rem; overflow-x: auto; scrollbar-width: none; border-radius: 999px; background: rgb(255 255 255 / .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgb(11 20 87 / .06), 0 16px 36px -16px rgb(11 20 87 / .28); }
+.chips::-webkit-scrollbar { display: none; }
+/* The highlight slides to the chosen tab; site.js sets --x and --w */
+.chips::before { content: ""; position: absolute; left: 0; top: .4rem; bottom: .4rem; width: var(--w, 0); border-radius: 999px; background: linear-gradient(120deg, var(--azure-dark), var(--navy)); transform: translateX(var(--x, 0)); transition: transform .5s var(--ease), width .5s var(--ease); }
+.chips button { position: relative; flex: none; display: flex; align-items: center; gap: .6rem; min-height: 50px; padding: .5rem 1.25rem; border: 0; border-radius: 999px; font: 500 1rem/1.2 var(--body); white-space: nowrap; color: var(--navy); background: none; cursor: pointer; transition: color .3s, background-color .3s; }
+.chips button:not([aria-pressed="true"]):hover { background: var(--ice); }
+.chips button[aria-pressed="true"] { color: var(--white); }
+.chips button:focus-visible { outline-offset: -3px; }
+.chips b { color: inherit; min-width: 1.75rem; padding: .2rem .45rem; border-radius: 999px; font-weight: 600; font-size: .85rem; text-align: center; background: var(--ice); transition: background-color .3s; }
+.chips [aria-pressed="true"] b { background: rgb(255 255 255 / .2); }
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.product { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: .75rem .75rem 1.25rem; border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .5s; animation: appear .55s var(--ease); }
+.product > :not(.pic) { margin-inline: .85rem; }
+.product .pic { display: grid; place-items: center; height: 280px; overflow: hidden; border-radius: 20px; background: linear-gradient(180deg, var(--ice), #c3e5fb); }
+.product .pic img { width: auto; height: 320px; max-width: none; transition: scale .7s var(--ease); }
+.product h2 { margin-top: 1.25rem; font: 600 1.1rem/1.35 var(--body); letter-spacing: -.01em; transition: color .45s; }
+.product p { margin-block: .3rem 1.1rem; font-size: 1rem; line-height: 1.5; transition: color .45s; }
+.product a { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; color: var(--navy); font-weight: 600; text-decoration: none; transition: color .45s; }
+.product a .icon { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #0f7a3d; background: #dff5e7; transition: background-color .4s, color .4s; }
+@keyframes appear { from { opacity: 0; transform: translateY(18px); } }
 
 /* Solution pages */
 .intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; }
@@ -481,7 +490,8 @@ div.video { border-radius: 0; }
     .float-wa { display: grid; }
     .footer-base .wrap { padding-bottom: 5.75rem; }
     .features { grid-template-columns: 1fr 1fr; gap: 3rem 0; }
-    .products { grid-template-columns: repeat(3, 1fr); }
+    .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product a { font-size: .9375rem; }
     .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-contact { grid-template-columns: auto auto; justify-content: space-around; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -543,16 +553,21 @@ div.video { border-radius: 0; }
     .footer-brand img { width: 260px; }
     .post .photo { aspect-ratio: 4 / 3; }
     .lead-post > div { width: 94%; margin-top: -2.5rem; }
-    .product { padding-inline: .6rem; }
-    .product .pic { height: 210px; }
-    .product .pic img { height: 260px; }
-    .product h2 { font-size: 1.15rem; }
-    .product .link { font-size: .95rem; }
+    .products { gap: .75rem; }
+    .product { padding: .5rem .5rem 1rem; border-radius: 22px; }
+    .product > :not(.pic) { margin-inline: .5rem; }
+    .product .pic { height: 190px; border-radius: 16px; }
+    .product .pic img { height: 215px; }
+    .product h2 { margin-top: .9rem; font-size: 1rem; }
+    .product p { font-size: .9375rem; }
+    .product a { min-height: 44px; font-size: .875rem; }
+    .product a .icon { display: none; }
     .form .half, .form .third { grid-column: 1 / -1; }
     .steps li { padding-left: 4.75rem; }
     .steps li::before { width: 50px; height: 50px; }
     .steps li:not(:last-child)::after { left: 25px; top: 50px; }
-    .chips { justify-content: flex-start; }
+    .chips { top: 88px; width: auto; margin-inline: -1.25rem; max-width: none; border-radius: 0; }
+    .chips button { padding-inline: 1.05rem; }
     .crumbs span { margin-left: 0; }
 }
 

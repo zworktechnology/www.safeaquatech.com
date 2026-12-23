@@ -27,23 +27,25 @@
         ['4.3', 'Custom Branding', 'Sand Filtration and Iron Remover', 'treatment'],
         ['4.4', 'ALKARA', 'Water Softener', 'treatment'],
     ];
+    // key => [label, icon]
     $filters = [
-        'all' => 'All Products',
-        'domestic' => 'Domestic',
-        'commercial' => 'Commercial',
-        'industrial' => 'Industrial',
-        'treatment' => 'Softeners & Filtration',
+        'all' => ['All Products', 'grid'],
+        'domestic' => ['Domestic', 'home'],
+        'commercial' => ['Commercial', 'building'],
+        'industrial' => ['Industrial', 'tank'],
+        'treatment' => ['Softeners & Filtration', 'drop'],
     ];
+    $counts = ['all' => count($products)] + array_count_values(array_column($products, 3));
 @endphp
 
 @section('content')
     <x-site.page-hero title="Products" />
 
-    <section class="section">
+    <section class="section services">
         <div class="wrap">
             <div class="chips" data-for="products" role="group" aria-label="Filter products">
-                @foreach ($filters as $key => $label)
-                    <button type="button" value="{{ $key }}" aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}">{{ $label }}</button>
+                @foreach ($filters as $key => [$label, $icon])
+                    <button type="button" value="{{ $key }}" aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}"><x-site.icon :name="$icon" />{{ $label }}<b>{{ $counts[$key] }}</b></button>
                 @endforeach
             </div>
             <div class="products" id="products">
@@ -52,7 +54,7 @@
                         <div class="pic"><img src="{{ asset("assets/frontend/images/product/$image.webp") }}" alt="{{ $name }} – {{ $type }}" width="169" height="307" loading="lazy"></div>
                         <h2>{{ $name }}</h2>
                         <p>{{ $type }}</p>
-                        <a class="link" href="https://api.whatsapp.com/send/?phone=%2B919344330043&text={{ rawurlencode("Hi there, If this $name product is available.") }}" target="_blank" rel="noopener">Ask on WhatsApp<span class="sr"> about {{ $name }}</span></a>
+                        <a href="https://api.whatsapp.com/send/?phone=%2B919344330043&text={{ rawurlencode("Hi there, If this $name product is available.") }}" target="_blank" rel="noopener">Ask on WhatsApp<span class="sr"> about {{ $name }}</span><x-site.icon name="whatsapp" /></a>
                     </article>
                 @endforeach
             </div>
