@@ -87,21 +87,25 @@
     <x-site.about years="14+" />
 
     <section class="section work">
-        <div class="wrap">
-            <h2>Crafting Pure Solutions<br> Our Method in Motion</h2>
-            <div class="work-grid">
-                <div>
-                    <h3>Cutting-Edge Technology</h3>
-                    <p>Elevate water purity with the latest innovations, setting new benchmarks for pristine water solutions.</p>
-                </div>
-                <button class="video" type="button" data-youtube="1_wPYgXXRns" aria-label="Play the Safe Aqua Tech video">
-                    <img src="{{ asset('assets/frontend/images/2.webp') }}" alt="" width="877" height="780" loading="lazy">
-                    <span class="play"><x-site.icon name="play" /></span>
-                </button>
-                <div>
-                    <h3>Purification Journey</h3>
-                    <p>By meticulously filtering, we <a href="{{ route('water-purifier') }}">eliminate impurities</a>, assuring each sip meets the highest safety standards.</p>
-                </div>
+        <div class="wrap work-grid">
+            <button class="video" type="button" data-youtube="1_wPYgXXRns" aria-label="Play the Safe Aqua Tech video">
+                <img src="{{ asset('assets/frontend/images/2.webp') }}" alt="" width="877" height="780" loading="lazy">
+                <span class="play"><x-site.icon name="play" /></span>
+            </button>
+            <div>
+                <h2>Crafting Pure Solutions<br> Our Method in Motion</h2>
+                <ul class="flow">
+                    <li>
+                        <x-site.icon name="filter" />
+                        <h3>Cutting-Edge Technology</h3>
+                        <p>Elevate water purity with the latest innovations, setting new benchmarks for pristine water solutions.</p>
+                    </li>
+                    <li>
+                        <x-site.icon name="drop" />
+                        <h3>Purification Journey</h3>
+                        <p>By meticulously filtering, we <a href="{{ route('water-purifier') }}">eliminate impurities</a>, assuring each sip meets the highest safety standards.</p>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
