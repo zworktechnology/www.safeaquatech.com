@@ -290,6 +290,8 @@ div.video { border-radius: 0; }
 .pills a { padding: .6rem 1.15rem; border: 1px solid rgb(255 255 255 / .8); border-radius: 999px; background: rgb(255 255 255 / .5); color: var(--navy); font-weight: 500; font-size: 1rem; line-height: 1.4; white-space: nowrap; text-decoration: none; transition: background-color .3s, color .3s; }
 .pills a:hover { background: var(--navy); color: var(--white); }
 .services { background: radial-gradient(50rem 40rem at 0 20%, #d3ecfc, transparent 70%), radial-gradient(50rem 40rem at 100% 75%, #d9e6ff, transparent 70%), #f7fbff; }
+/* Last on the page: the tint runs on under the footer's wave */
+.services:last-child { margin-bottom: calc(var(--wave) * -1); padding-bottom: calc(var(--wave) + clamp(2rem, 4vw, 4rem)); }
 /* Equal cards; the shared rows line up pictures, titles, text and buttons across each row */
 .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; }
 .service { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 1.25rem; padding: .75rem .75rem 1.5rem; border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .5s, scale .3s var(--ease); }
