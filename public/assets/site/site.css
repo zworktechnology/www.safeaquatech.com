@@ -261,17 +261,23 @@ div.video { border-radius: 0; }
 .glass .icon { width: 46%; height: 46%; stroke-width: 1.4; }
 @keyframes sway { to { transform: translateX(200px); } }
 @keyframes bob { from { transform: translateY(-5px) rotate(-5deg); } to { transform: translateY(5px) rotate(5deg); } }
-.faq { max-width: 940px; }
-.faq h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); text-align: center; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding-block: 1.6rem; cursor: pointer; list-style: none; font: 400 clamp(1.2rem, 1.8vw, 1.45rem)/1.35 var(--serif); color: var(--navy); }
+.faq { background: var(--mist); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.faq-panel { position: sticky; top: 110px; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: min(560px, calc(100vh - 150px)); padding: clamp(1.75rem, 3vw, 3rem); overflow: hidden; border-radius: 0 0 clamp(80px, 11vw, 160px) 0; }
+.faq-panel h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.faq-list { display: grid; gap: .85rem; interpolate-size: allow-keywords; }
+.faq details { background: var(--white); border: 1px solid transparent; border-radius: 0 0 40px 0; transition: border-color .4s; }
+.faq details:hover, .faq details[open] { border-color: var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.35rem clamp(1.25rem, 2.2vw, 2rem); border-radius: inherit; cursor: pointer; list-style: none; font: 400 clamp(1.15rem, 1.6vw, 1.35rem)/1.35 var(--serif); color: var(--navy); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: ""; flex: none; width: 18px; height: 18px; margin-top: .3em; background: linear-gradient(var(--azure), var(--azure)) center / 100% 1.5px no-repeat, linear-gradient(var(--azure), var(--azure)) center / 1.5px 100% no-repeat; transition: background-size .35s var(--ease); }
-.faq details[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
+.faq summary::after { content: ""; flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(var(--navy), var(--navy)) center / 16px 1.5px no-repeat, linear-gradient(var(--navy), var(--navy)) center / 1.5px 16px no-repeat, var(--ice); transition: background-size .35s var(--ease), background-color .35s; }
+.faq details[open] summary::after { background-color: var(--sky); background-size: 16px 1.5px, 1.5px 0, auto; }
 .faq summary:hover { color: var(--azure-dark); }
-.faq .answer { max-width: 72ch; padding-bottom: 2.25rem; }
+.faq details::details-content { height: 0; overflow: clip; transition: height .5s var(--ease), content-visibility .5s allow-discrete; }
+.faq details[open]::details-content { height: auto; }
+.faq .answer { max-width: 76ch; padding: .25rem clamp(1.25rem, 2.2vw, 2rem) 2.25rem; }
 .faq .answer > * + * { margin-top: 1rem; }
+.faq .answer strong { color: var(--navy); }
 
 /* Services page */
 .service-page { display: grid; grid-template-columns: 250px 1fr; gap: var(--gap); align-items: start; }
@@ -472,6 +478,8 @@ div.video { border-radius: 0; }
     .served-list { grid-template-columns: 1fr 1fr; }
     .about-photo { grid-area: 1 / 1 / 2 / -1; height: 84vw; }
     .about-card { grid-area: 2 / 1 / 3 / -1; margin: -3rem 1.25rem 0 0; }
+    .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .faq-panel { position: relative; top: 0; min-height: 0; padding-bottom: 2.5rem; gap: 2rem; }
     .pair { margin-top: 2.75rem; }
     .voice-wall { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 360px); gap: 1rem; margin: 2rem -1.25rem 0; padding: 60px 1.25rem 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
     .voice-wall figure { scroll-snap-align: start; }

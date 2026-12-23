@@ -35,11 +35,18 @@
 
     <x-site.stats products="1000+" />
 
-    <section class="section">
-        <div class="wrap faq">
-            <h2>Frequently Asked Questions</h2>
-            <div>
-                <details>
+    <section class="section faq">
+        <div class="wrap faq-grid">
+            <div class="faq-panel">
+                <x-site.pool />
+                <h2>Frequently Asked Questions</h2>
+                <div class="actions">
+                    <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
+                    <a class="link" href="tel:+919344330043">+91 93443 30043</a>
+                </div>
+            </div>
+            <div class="faq-list">
+                <details open>
                     <summary>What factors should I consider when choosing a water purifier for my home?</summary>
                     <div class="answer">
                         <p>When selecting a water purifier for home, several key factors should be taken into account:</p>
