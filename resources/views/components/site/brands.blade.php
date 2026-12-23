@@ -1,5 +1,5 @@
 <section class="brands" aria-label="Brands we work with">
-    <p class="wrap brands-title">Worldwide Trusted Brands</p>
+    <h2 class="wrap center">Worldwide Trusted Brands</h2>
     {{-- The list is repeated so the strip can loop without a gap; screen readers get it once --}}
     <div class="brands-strip">
         <div class="brands-track">
