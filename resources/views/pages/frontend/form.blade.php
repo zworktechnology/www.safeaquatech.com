@@ -1,109 +1,29 @@
-@extends('layouts.guest')
+@extends('layouts.site')
 
 @section('content')
-    <!-- Banner Start -->
-    <section class="contact-banner page-banner">
-        <div class="page-banner-bg">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="page-title text-center">
-                            <h2>Dealership Interested Form</h2>
-                            <a href="{{ route('index') }}">Home</a>
-                            <span>|</span>
-                            <a href="#">Dealership Interested Form</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Banner End -->
+    <x-site.page-hero title="Dealership Interested Form" />
 
-    <!-- Contact Pge Section Start -->
-    <section class="contact-page-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="contact-page-title">
-                        <span>Dealership Interested Form</span>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <form class="contact_form" method="POST" action="{{ route('dealership.store') }}" data-aos="fade-left"
-                        data-aos-duration="1000" autocomplete="off">
-                        @csrf
-                        <div class="contact-page-form">
-                            <div style="display: flex;">
-                                <div class="col-lg-6">
-                                    <label>Full Name <spna class="text-danger">*</spna></label>
-                                    <input class="text" name="name" style="margin-right: 5px;" placeholder="Full Name"
-                                        required value="{{ old('name') }}" />
-                                </div>
-                                <div class="col-lg-6">
-                                    <label>Compay Name <spna class="text-danger">*</spna></label>
-                                    <input class="text" name="company_name" style="margin-left: 5px;"
-                                        placeholder="M/s. XYZ pvt Ltd" required value="{{ old('company_name') }}" />
-                                </div>
-                            </div>
-                            <div style="display: flex;">
-                                <div class="col-lg-12">
-                                    <label>Office Address <spna class="text-danger">*</spna></label>
-                                    <input class="text" name="office_address" style="margin-right: 5px;"
-                                        placeholder="Office Address" required value="{{ old('office_address') }}" />
-                                </div>
-                            </div>
-                            <div style="display: flex;">
-                                <div class="col-lg-12">
-                                    <label>Work Area <spna class="text-danger">*</spna></label>
-                                    <input class="text col-lg-12" name="work_area" style="margin-right: 5px;"
-                                        placeholder="Work Area" required value="{{ old('work_area') }}" />
-                                </div>
-                            </div>
-                            <div style="display: flex;">
-                                <div class="col-lg-6">
-                                    <label>Date of Birth <spna class="text-danger">*</spna></label>
-                                    <input class="text" type="date" name="date_of_birth" style="margin-right: 5px;"
-                                        placeholder="Full Name" required value="{{ old('date_of_birth') }}" />
-                                </div>
-                                <div class="col-lg-6">
-                                    <label>Wedding Day<spna class="text-danger">*</spna></label>
-                                    <input class="text" type="date" name="weeding_date" style="margin-left: 5px;"
-                                        placeholder="M/s. XYZ pvt Ltd" required value="{{ old('weeding_date') }}" />
-                                </div>
-                            </div>
-                            <div style="display: flex;">
-                                <div class="col-lg-4">
-                                    <label>Phone Number <spna class="text-danger">*</spna></label>
-                                    <input class="text" type="number" name="phone_number" style="margin-right: 5px;"
-                                        placeholder="+91 00xxx xxx00" required value="{{ old('phone_number') }}" />
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>What's App Number <spna class="text-danger">*</spna></label>
-                                    <input class="text" type="number" name="whats_app" style="margin-left: 5px;"
-                                        placeholder="+91 00xxx xxx00" required value="{{ old('whats_app') }}" />
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Interested In <spna class="text-danger">*</spna></label>
-                                    <select class="text" name="interested_in">
-                                        <option value="Dealer">Dealer</option>
-                                        <option value="Free Launcher">Free Launcher</option>
-                                        <option value="No">No</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div style="display: flex">
-                                <div style="margin-left: 30px;">
-                                    <button class="submit-btn" type="submit" value="Send Mail" name="submit">Send
-                                        Enquiry</button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+    <section class="section" style="padding-block: 3rem 2rem">
+        <div class="wrap" style="max-width: 960px">
+            <form class="form" method="POST" action="{{ route('dealership.store') }}">
+                @csrf
+                <label class="half"><span>Full Name <i>*</i></span><input name="name" autocomplete="name" required value="{{ old('name') }}"></label>
+                <label class="half"><span>Company Name <i>*</i></span><input name="company_name" autocomplete="organization" placeholder="M/s. XYZ pvt Ltd" required value="{{ old('company_name') }}"></label>
+                <label><span>Office Address <i>*</i></span><input name="office_address" autocomplete="street-address" required value="{{ old('office_address') }}"></label>
+                <label><span>Work Area <i>*</i></span><input name="work_area" required value="{{ old('work_area') }}"></label>
+                <label class="half"><span>Date of Birth <i>*</i></span><input type="date" name="date_of_birth" required value="{{ old('date_of_birth') }}"></label>
+                <label class="half"><span>Wedding Day <i>*</i></span><input type="date" name="weeding_date" required value="{{ old('weeding_date') }}"></label>
+                <label class="third"><span>Phone Number <i>*</i></span><input type="number" inputmode="tel" name="phone_number" required value="{{ old('phone_number') }}"></label>
+                <label class="third"><span>WhatsApp Number <i>*</i></span><input type="number" inputmode="tel" name="whats_app" required value="{{ old('whats_app') }}"></label>
+                <label class="third"><span>Interested In <i>*</i></span>
+                    <select name="interested_in">
+                        @foreach (['Dealer', 'Free Launcher', 'No'] as $option)
+                            <option value="{{ $option }}" @if (old('interested_in') === $option) selected @endif>{{ $option }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <button class="btn btn-primary" type="submit" value="Send Mail" name="submit">Send Enquiry</button>
+            </form>
         </div>
     </section>
 @endsection
