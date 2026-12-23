@@ -24,20 +24,25 @@
         </section>
 
         <section class="login-side">
-            <form class="form panel" method="POST" action="{{ route('login') }}">
+            <form class="login-card" method="POST" action="{{ route('login') }}">
                 @csrf
-                <div>
-                    <h1>Welcome Back !</h1>
-                    <p>Sign in to continue.</p>
-                </div>
+                <span class="login-badge"><x-site.icon name="user" /></span>
+                <h1>Welcome Back !</h1>
+                <p>Sign in to continue.</p>
 
-                <label><x-site.icon name="mail" /><span>Email</span><input id="email" type="email" name="email" placeholder=" " value="{{ old('email') }}" autocomplete="username" required autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror></label>
+                <label for="email">Email</label>
+                <div class="login-field">
+                    <x-site.icon name="mail" />
+                    <input id="email" type="email" name="email" placeholder="Enter email" value="{{ old('email') }}" autocomplete="username" required autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                </div>
                 @error('email')
                     <p class="form-error" id="email-error" role="alert">{{ $message }}</p>
                 @enderror
 
-                <div class="secret">
-                    <label><x-site.icon name="lock" /><span>Password</span><input id="password" type="password" name="password" placeholder=" " autocomplete="current-password" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror></label>
+                <label for="password">Password</label>
+                <div class="login-field secret">
+                    <x-site.icon name="lock" />
+                    <input id="password" type="password" name="password" placeholder="Enter password" autocomplete="current-password" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
                     <button type="button" aria-label="Show password" aria-pressed="false" aria-controls="password"><x-site.icon name="eye" /></button>
                 </div>
                 @error('password')
