@@ -152,18 +152,14 @@
 
     <section class="section voices">
         <div class="wrap">
-            <h2>Hear What Our Customer Says</h2>
-            <div class="voice-track" tabindex="0" role="group" aria-label="Customer reviews">
+            <h2 class="center">Hear What Our Customer Says</h2>
+            <div class="voice-wall" tabindex="0" role="group" aria-label="Customer reviews">
                 @foreach ($voices as $i => $voice)
                     <figure>
+                        <img src="{{ asset('assets/frontend/img/testimonials/' . $i . '.webp') }}" alt="" width="600" height="600" loading="lazy">
                         <blockquote>{{ $voice }}</blockquote>
                         <figcaption>Happy Customer</figcaption>
                     </figure>
-                @endforeach
-            </div>
-            <div class="faces">
-                @foreach ($voices as $i => $voice)
-                    <button type="button" aria-label="Review {{ $i }}" @if ($i === 1) aria-current="true" @endif><img src="{{ asset("assets/frontend/img/testimonials/$i.webp") }}" alt="" width="600" height="600" loading="lazy"></button>
                 @endforeach
             </div>
         </div>

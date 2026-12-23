@@ -35,23 +35,6 @@
         d.querySelector('button').addEventListener('focus', open);
     });
 
-    // Reviews: faces pick the quote, swiping works too
-    var track = document.querySelector('.voice-track');
-    if (track) {
-        var faces = $$('.faces button');
-        faces.forEach(function (b, i) {
-            b.addEventListener('click', function () {
-                track.scrollTo({ left: i * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
-            });
-        });
-        track.addEventListener('scroll', function () {
-            var now = Math.round(track.scrollLeft / track.clientWidth);
-            faces.forEach(function (b, i) {
-                if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-            });
-        }, { passive: true });
-    }
-
     // Services page: mark the service being read
     var index = $$('.service-index a');
     if (index.length) {
