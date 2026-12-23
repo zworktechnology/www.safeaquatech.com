@@ -21,15 +21,26 @@
         if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
     });
 
-    // Questions: the side-by-side view always shows an answer; the accordion keeps the tapped question in sight
-    var beside = window.matchMedia('(min-width: 1001px)');
-    $$('.faq details').forEach(function (item) {
-        var question = item.querySelector('summary');
+    // Questions: cards glide to their new places when one opens or closes
+    var cards = $$('.faq details');
+    cards.forEach(function (card) {
+        var question = card.querySelector('summary');
         question.addEventListener('click', function (e) {
-            if (beside.matches && item.open && getComputedStyle(item).display === 'contents') e.preventDefault();
-        });
-        item.addEventListener('toggle', function () {
-            if (item.open && question.getBoundingClientRect().top < header.offsetHeight) question.scrollIntoView();
+            e.preventDefault();
+            var flip = function () {
+                var open = !card.open;
+                cards.forEach(function (c) { c.open = open && c === card; });
+                if (question.getBoundingClientRect().top < header.offsetHeight) question.scrollIntoView({ behavior: 'instant' });
+            };
+            if (still || !document.startViewTransition) return flip();
+            var name = function (on) {
+                header.style.viewTransitionName = on ? 'site-header' : '';
+                cards.forEach(function (c, i) { c.style.viewTransitionName = on ? 'question-' + i : ''; });
+            };
+            name(true);
+            var move = document.startViewTransition(flip);
+            move.ready.catch(function () {}); // a quick second click skips the animation
+            move.finished.finally(function () { name(false); });
         });
     });
 
