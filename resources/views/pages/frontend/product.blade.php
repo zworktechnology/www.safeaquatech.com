@@ -39,7 +39,7 @@
 @section('content')
     <x-site.page-hero title="Products" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap">
             <div class="chips" data-for="products" role="group" aria-label="Filter products">
                 @foreach ($filters as $key => $label)
@@ -52,7 +52,7 @@
                         <div class="pic"><img src="{{ asset("assets/frontend/images/product/$image.webp") }}" alt="{{ $name }} – {{ $type }}" width="169" height="307" loading="lazy"></div>
                         <h2>{{ $name }}</h2>
                         <p>{{ $type }}</p>
-                        <a class="more" href="https://api.whatsapp.com/send/?phone=%2B919344330043&text={{ rawurlencode("Hi there, If this $name product is available.") }}" target="_blank" rel="noopener"><x-site.icon name="whatsapp" />Ask on WhatsApp<span class="sr"> about {{ $name }}</span></a>
+                        <a class="link" href="https://api.whatsapp.com/send/?phone=%2B919344330043&text={{ rawurlencode("Hi there, If this $name product is available.") }}" target="_blank" rel="noopener">Ask on WhatsApp<span class="sr"> about {{ $name }}</span></a>
                     </article>
                 @endforeach
             </div>

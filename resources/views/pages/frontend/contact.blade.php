@@ -7,7 +7,7 @@
 @section('content')
     <x-site.page-hero title="Contact" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap contact-grid">
             <div>
                 <h2>If you have any query, don't hesitate to contact us</h2>

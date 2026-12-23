@@ -3,9 +3,9 @@
 @section('content')
     <x-site.page-hero title="About Us" />
 
-    <section class="section" style="padding-block: 3rem 0">
+    <section class="section" >
         <div class="wrap">
-            <div class="head"><h2>Drink The Difference</h2></div>
+            <h2 class="center">Drink The Difference</h2>
             <div class="features">
                 <div>
                     <x-site.icon name="filter" />
@@ -33,7 +33,7 @@
 
     <x-site.about years="19" />
 
-    <div class="mist"><x-site.stats products="1000+" /></div>
+    <x-site.stats products="1000+" />
 
     <section class="section">
         <div class="wrap faq">

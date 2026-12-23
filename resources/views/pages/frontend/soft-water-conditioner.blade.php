@@ -10,7 +10,7 @@
 @section('content')
     <x-site.page-hero title="Soft Water Conditioner" parent="Services" :parentUrl="route('service')" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap intro">
             <div>
                 <h2>Discover the Benefits of Soft Water Conditioning</h2>
@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section tight">
         <div class="wrap topics">
             <div>
                 <h2>Understanding the Problem: Hard Water Hassles</h2>

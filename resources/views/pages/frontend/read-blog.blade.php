@@ -18,7 +18,7 @@
         </x-site.page-hero>
     </div>
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap article">
             <article>
                 <img class="photo cover" src="{{ asset('assets/backend/blog/blog_image/' . $data->blog_image) }}" alt="{{ $data->image_alt }}">

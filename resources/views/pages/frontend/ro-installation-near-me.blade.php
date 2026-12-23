@@ -10,7 +10,7 @@
 @section('content')
     <x-site.page-hero title="RO Installation" parent="Services" :parentUrl="route('service')" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap intro">
             <div>
                 <h2>Our Experts Experience in Words</h2>
@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section tight">
         <ol class="wrap steps" role="list">
             <li><p>Our installation process is carried out by a team of experienced professionals who have a deep understanding of water purification technology. They will ensure that your water purifier is installed correctly and efficiently, minimizing any disruptions to your daily routine.</p></li>
             <li><p>In addition to installation, our team is always ready to provide prompt and <a href="{{ route('service') }}">reliable service</a> for your water purifier. Whether it's routine maintenance, filter replacement, or troubleshooting, we will be there to address any concerns and keep your water purifier functioning at its best.</p></li>

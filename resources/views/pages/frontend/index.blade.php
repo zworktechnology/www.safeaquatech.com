@@ -25,78 +25,68 @@
 
 @section('content')
     <section class="hero">
-        <div class="wrap">
-            <div>
-                <p class="welcome">Welcome to Safe Aqua Tech</p>
-                <h1>H<sub>2</sub>O At Its Purified Form</h1>
-                <p class="lead">Embrace the Refreshing Difference. Elevate Your Hydration with Safe Aqua Tech's Premium Water purifier. Experience Purity in Every Sip</p>
-                <div class="actions">
-                    <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
-                    <a class="btn btn-ghost" href="{{ route('about') }}">Learn More</a>
-                </div>
-            </div>
-            <div class="stage">
-                <canvas aria-hidden="true"></canvas>
-                <img src="{{ asset('assets/frontend/images/1.webp') }}" alt="Black home water purifier" width="357" height="557" fetchpriority="high">
+        <x-site.pool />
+        <div class="hero-grid">
+            <h1><span>H<sub>2</sub>O<br> At Its</span> <span>Purified<br> Form</span></h1>
+            <img class="hero-product" src="{{ asset('assets/frontend/images/1.webp') }}" alt="Black home water purifier" width="357" height="557" fetchpriority="high">
+            <p class="lead"><b>Welcome to Safe Aqua Tech</b><br>Embrace the Refreshing Difference. Elevate Your Hydration with Safe Aqua Tech's Premium Water purifier. Experience Purity in Every Sip</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
+                <a class="link" href="{{ route('about') }}">Learn More</a>
             </div>
         </div>
     </section>
 
     <x-site.stats />
 
-    <section class="section" style="padding-top: 2rem">
+    <section class="section">
         <div class="wrap">
-            <div class="head">
+            <div class="opening">
                 <h2>Your Complete Water Purification Hub!</h2>
                 <p class="lead">Looking for clean, healthy drinking water at home or for your business? We are your trusted partner for all your water treatment needs. We offer a comprehensive range of services and products, including:</p>
             </div>
-            <div class="solutions">
-                <article class="solution tall">
-                    <div>
-                        <h3>Domestic Water Purifiers</h3>
-                        <p>From RO systems and UV purifiers to smart water purifiers, we have the perfect solution for your home, ensuring safe and delicious drinking water for your family.</p>
-                    </div>
-                    <img src="{{ asset('assets/frontend/images/service/1.webp') }}" alt="" width="169" height="307" loading="lazy">
-                </article>
-                <article class="solution">
-                    <div>
-                        <h3>Water Softeners</h3>
-                        <p>Hard water can damage appliances and leave residue. Our <a href="{{ route('water-softener') }}">water softeners</a> eliminate these problems, providing soft, gentle water for your entire home.</p>
-                    </div>
-                    <img src="{{ asset('assets/frontend/images/service/5.webp') }}" alt="" width="169" height="307" loading="lazy">
-                </article>
-                <article class="solution">
-                    <div>
-                        <h3>Industrial Water Treatment Plants</h3>
-                        <p>We design and install customized water treatment plants for industrial applications, ensuring your water meets all regulatory standards.</p>
-                    </div>
-                    <img src="{{ asset('assets/frontend/images/product/3.2.webp') }}" alt="" width="169" height="307" loading="lazy">
-                </article>
-            </div>
-            <div class="guide">
-                <h2>Expert Guidance on Choosing Water Purifiers</h2>
-                <p>Confused about how to choose the best water purifier for home? Our water purifier guide provides detailed insights to help you make an informed decision. From selecting the right reverse osmosis filter for home to understanding the benefits of a reverse osmosis plant, we cover it all.</p>
-                <a class="more" href="{{ route('water-purifiers') }}">Water purifier guide <x-site.icon name="arrow" /></a>
-            </div>
+        </div>
+        <div class="depths">
+            <article class="depth open">
+                <h3><button type="button" aria-expanded="true">Domestic Water Purifiers</button></h3>
+                <p>From RO systems and UV purifiers to smart water purifiers, we have the perfect solution for your home, ensuring safe and delicious drinking water for your family.</p>
+                <img src="{{ asset('assets/frontend/images/service/1.webp') }}" alt="" width="169" height="307" loading="lazy">
+            </article>
+            <article class="depth">
+                <h3><button type="button" aria-expanded="false">Water Softeners</button></h3>
+                <p>Hard water can damage appliances and leave residue. Our <a href="{{ route('water-softener') }}">water softeners</a> eliminate these problems, providing soft, gentle water for your entire home.</p>
+                <img src="{{ asset('assets/frontend/images/service/5.webp') }}" alt="" width="169" height="307" loading="lazy">
+            </article>
+            <article class="depth">
+                <h3><button type="button" aria-expanded="false">Industrial Water Treatment Plants</button></h3>
+                <p>We design and install customized water treatment plants for industrial applications, ensuring your water meets all regulatory standards.</p>
+                <img src="{{ asset('assets/frontend/images/product/3.2.webp') }}" alt="" width="169" height="307" loading="lazy">
+            </article>
+        </div>
+        <div class="wrap guide">
+            <h2>Expert Guidance on Choosing Water Purifiers</h2>
+            <p>Confused about how to choose the best water purifier for home? Our water purifier guide provides detailed insights to help you make an informed decision. From selecting the right reverse osmosis filter for home to understanding the benefits of a reverse osmosis plant, we cover it all.</p>
+            <a class="link" href="{{ route('water-purifiers') }}">Water purifier guide</a>
         </div>
     </section>
 
-    <section class="section mist" data-rail>
+    <section class="section served">
         <div class="wrap">
-            <div class="rail-head">
-                <h2>Water Served in Style</h2>
-                <div class="rail-nav">
-                    <button type="button" aria-label="Previous services"><x-site.icon name="arrow" /></button>
-                    <button type="button" aria-label="More services"><x-site.icon name="arrow" /></button>
+            <h2>Water Served in Style</h2>
+            <div class="served-grid">
+                <ul class="served-list">
+                    @foreach ($services as $i => $service)
+                        <li><a href="{{ route('service') }}#{{ Str::slug($service) }}" data-i="{{ $i }}">
+                            <img src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy">
+                            <span>{{ $service }}</span><x-site.icon name="arrow" />
+                        </a></li>
+                    @endforeach
+                </ul>
+                <div class="served-stage" aria-hidden="true">
+                    @foreach ($services as $i => $service)
+                        <img @class(['show' => $i === 0]) src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy">
+                    @endforeach
                 </div>
-            </div>
-            <div class="rail" tabindex="0" role="group" aria-label="Our services">
-                @foreach ($services as $i => $service)
-                    <a class="service-tile" href="{{ route('service') }}#{{ Str::slug($service) }}">
-                        <img src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy">
-                        <span>{{ $service }} <x-site.icon name="arrow" /></span>
-                    </a>
-                @endforeach
             </div>
         </div>
     </section>
@@ -104,26 +94,22 @@
     <x-site.about years="14+" />
 
     <section class="section work">
-        <div class="wrap split">
-            <div>
-                <h2>Crafting Pure Solutions<br>Our Method in Motion</h2>
-                <div class="points">
-                    <div>
-                        <x-site.icon name="filter" />
-                        <h3>Cutting-Edge Technology</h3>
-                        <p>Elevate water purity with the latest innovations, setting new benchmarks for pristine water solutions.</p>
-                    </div>
-                    <div>
-                        <x-site.icon name="drop" />
-                        <h3>Purification Journey</h3>
-                        <p>By meticulously filtering, we <a href="{{ route('water-purifier') }}">eliminate impurities</a>, assuring each sip meets the highest safety standards.</p>
-                    </div>
+        <div class="wrap">
+            <h2>Crafting Pure Solutions<br> Our Method in Motion</h2>
+            <div class="work-grid">
+                <div>
+                    <h3>Cutting-Edge Technology</h3>
+                    <p>Elevate water purity with the latest innovations, setting new benchmarks for pristine water solutions.</p>
+                </div>
+                <button class="video" type="button" data-youtube="1_wPYgXXRns" aria-label="Play the Safe Aqua Tech video">
+                    <img src="{{ asset('assets/frontend/images/2.webp') }}" alt="" width="877" height="780" loading="lazy">
+                    <span class="play"><x-site.icon name="play" /></span>
+                </button>
+                <div>
+                    <h3>Purification Journey</h3>
+                    <p>By meticulously filtering, we <a href="{{ route('water-purifier') }}">eliminate impurities</a>, assuring each sip meets the highest safety standards.</p>
                 </div>
             </div>
-            <button class="video" type="button" data-youtube="1_wPYgXXRns" aria-label="Play the Safe Aqua Tech video">
-                <img src="{{ asset('assets/frontend/images/2.webp') }}" alt="" width="877" height="780" loading="lazy">
-                <span class="play"><x-site.icon name="play" /></span>
-            </button>
         </div>
     </section>
 
@@ -131,8 +117,14 @@
         <div class="wrap advanced">
             <aside>
                 <h2>Advanced Water Treatment Solutions</h2>
-                <p class="test"><strong>22</strong> water<br>molecular test</p>
-                <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
+                <div class="ring">
+                    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+                        @for ($i = 0; $i < 22; $i++)
+                            <path transform="rotate({{ round($i * 360 / 22, 2) }})" d="M0-96c4 7 6.500 11 6.500 15a6.500 6.500 0 0 1-13 0c0-4 2.500-8 6.500-15z" />
+                        @endfor
+                    </svg>
+                    <p><strong>22</strong> water molecular test</p>
+                </div>
             </aside>
             <div class="stack">
                 <p class="lead">For industrial or home needs, our industrial water treatment solutions ensure high efficiency and reliability. We specialize for testing <b>(22 water molecular test)</b> the water for which kind of purifying process is suitable for the each &amp; every customer and installation of reverse osmosis plant, and water softener systems for home or business.</p>
@@ -150,15 +142,20 @@
         </div>
     </section>
 
-    <section class="section mist">
+    <section class="section voices">
         <div class="wrap">
-            <div class="head"><h2>Hear What Our Customer Says</h2></div>
-            <div class="voices">
+            <h2>Hear What Our Customer Says</h2>
+            <div class="voice-track" tabindex="0" role="group" aria-label="Customer reviews">
                 @foreach ($voices as $i => $voice)
-                    <figure class="voice">
+                    <figure>
                         <blockquote>{{ $voice }}</blockquote>
-                        <figcaption><img src="{{ asset("assets/frontend/img/testimonials/$i.webp") }}" alt="" width="600" height="600" loading="lazy">Happy Customer</figcaption>
+                        <figcaption>Happy Customer</figcaption>
                     </figure>
+                @endforeach
+            </div>
+            <div class="faces">
+                @foreach ($voices as $i => $voice)
+                    <button type="button" aria-label="Review {{ $i }}" @if ($i === 1) aria-current="true" @endif><img src="{{ asset("assets/frontend/img/testimonials/$i.webp") }}" alt="" width="600" height="600" loading="lazy"></button>
                 @endforeach
             </div>
         </div>

@@ -10,7 +10,7 @@
 @section('content')
     <x-site.page-hero title="Water Purifier for Home" parent="Services" :parentUrl="route('service')" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap intro">
             <div>
                 <h2>We Prioritize Your Health</h2>
@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section tight">
         <div class="wrap topics">
             <div>
                 <h2>Clean and Safe Water for Your Home</h2>

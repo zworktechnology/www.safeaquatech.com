@@ -3,15 +3,15 @@
 @section('content')
     <x-site.page-hero title="Blog" />
 
-    <section class="section" style="padding-top: 3rem">
+    <section class="section">
         <div class="wrap">
             @foreach ($latestblog as $post)
-                <article class="post lead-post" style="margin-bottom: clamp(3rem, 6vw, 5rem)">
+                <article class="post lead-post">
                     <a class="photo" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}" tabindex="-1" aria-hidden="true"><img src="{{ asset('assets/backend/blog/blog_image/' . $post->blog_image) }}" alt=""></a>
                     <div>
                         <p class="meta">By {{ $post->writer_name }} / {{ date('d M Y', strtotime($post->blog_date)) }}</p>
                         <h2><a href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">{{ $post->title }}</a></h2>
-                        <a class="more" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">Continue Reading <x-site.icon name="arrow" /></a>
+                        <a class="link" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">Continue Reading</a>
                     </div>
                 </article>
             @endforeach
@@ -31,7 +31,7 @@
                         <a class="photo" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}" tabindex="-1" aria-hidden="true"><img src="{{ asset('assets/backend/blog/blog_image/' . $post->blog_image) }}" alt="{{ $post->image_alt }}" loading="lazy"></a>
                         <p class="meta">{{ date('d M Y', strtotime($post->blog_date)) }} / {{ optional($post->blogmaster)->master_name }}</p>
                         <h2><a href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">{{ $post->title }}</a></h2>
-                        <a class="more" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">Continue Reading <x-site.icon name="arrow" /></a>
+                        <a class="link" href="{{ route('read-blog', ['title' => $post->slug_url, 'id' => $post->random_id]) }}">Continue Reading</a>
                     </article>
                 @endforeach
             </div>

@@ -3,7 +3,7 @@
 @section('content')
     <x-site.page-hero title="Dealership Interested Form" />
 
-    <section class="section" style="padding-block: 3rem 2rem">
+    <section class="section">
         <div class="wrap" style="max-width: 960px">
             <form class="form" method="POST" action="{{ route('dealership.store') }}">
                 @csrf

@@ -19,7 +19,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400..700&display=swap">
     <link rel="stylesheet" href="{{ asset('assets/site/site.css') }}?v={{ filemtime(public_path('assets/site/site.css')) }}">
     @stack('head')
 
@@ -59,26 +59,24 @@
         ];
     @endphp
 
-    <div class="topbar">
-        <div class="wrap">
-            <a href="tel:+919344330043"><x-site.icon name="phone" />+91 93443 30043</a>
-            <a href="mailto:info@safeaquatech.com"><x-site.icon name="mail" />info@safeaquatech.com</a>
-            <span><x-site.icon name="pin" />Mannarpuram, Tiruchirapalli, Tamil Nadu</span>
-        </div>
-    </div>
-
-    <header class="site-header">
-        <div class="wrap">
-            <a class="logo" href="{{ route('index') }}"><img src="{{ asset('assets/frontend/images/logo.webp') }}" alt="Safe Aqua Tech – home" width="600" height="200"></a>
+    <header class="site-header at-top">
+        <div class="bar">
             <nav id="site-nav" class="site-nav" aria-label="Main">
                 @foreach ($nav as $name => $label)
                     <a href="{{ route($name) }}" @if (Route::is($name) || ($name === 'blog' && Route::is('read-blog'))) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
+                <div class="nav-contact">
+                    <a href="tel:+919344330043">+91 93443 30043</a>
+                    <a href="mailto:info@safeaquatech.com">info@safeaquatech.com</a>
+                    <span>Mannarpuram, Tiruchirapalli, Tamil Nadu</span>
+                </div>
             </nav>
-            <a class="btn btn-primary header-cta" href="{{ $whatsapp }}" target="_blank" rel="noopener"><x-site.icon name="whatsapp" />Chat On WhatsApp</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-                <x-site.icon name="menu" /><x-site.icon name="close" />
-            </button>
+            <a class="logo" href="{{ route('index') }}"><img src="{{ asset('assets/frontend/images/logo.webp') }}" alt="Safe Aqua Tech – home" width="600" height="200"></a>
+            <div class="header-side">
+                <a class="header-tel" href="tel:+919344330043">+91 93443 30043</a>
+                <a class="btn btn-primary" href="{{ $whatsapp }}" target="_blank" rel="noopener"><x-site.icon name="whatsapp" />Chat On WhatsApp</a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button>
+            </div>
         </div>
     </header>
 
