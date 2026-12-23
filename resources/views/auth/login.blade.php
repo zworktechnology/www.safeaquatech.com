@@ -1,63 +1,55 @@
-@extends('layouts.bguest')
+<!DOCTYPE html>
+<html lang="en">
 
-@section('content')
-<div class="account-pages my-5 pt-sm-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="text-center">
-                    <a href="javascript:void(0);" class="mb-5 d-block auth-logo">
-                        <img src="{{ asset('assets/frontend/image/logo/black-logo-1.png') }}" alt="" height="22" class="logo logo-dark">
-                        <img src="{{ asset('assets/frontend/image/logo/black-logo-1.png') }}" alt="" height="22" class="logo logo-light">
-                    </a>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log In | Safe Aqua Tech</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0b1457">
+    <link rel="shortcut icon" href="{{ asset('assets/frontend/images/favlogo.webp') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Text:wght@400..700&display=swap">
+    <link rel="stylesheet" href="{{ asset('assets/site/site.css') }}?v={{ filemtime(public_path('assets/site/site.css')) }}">
+</head>
+
+<body>
+    <main class="login">
+        <section class="login-brand">
+            <x-site.pool />
+            <a href="{{ route('index') }}"><img src="{{ asset('assets/frontend/images/logo.webp') }}" alt="Safe Aqua Tech – home" width="600" height="200"></a>
+            <img class="login-product" src="{{ asset('assets/frontend/images/1.webp') }}" alt="" width="357" height="557">
+            <p>Empowering Well-being through Pure Water</p>
+        </section>
+
+        <section class="login-side">
+            <form class="form panel" method="POST" action="{{ route('login') }}">
+                @csrf
+                <div>
+                    <h1>Welcome Back !</h1>
+                    <p>Sign in to continue.</p>
                 </div>
-            </div>
-        </div>
-        <div class="row align-items-center justify-content-center">
-            <div class="col-md-8 col-lg-6 col-xl-5">
-                <div class="card">
 
-                    <div class="card-body p-4">
-                        <div class="text-center mt-2">
-                            <h5 class="text-primary">Welcome Back !</h5>
-                            <p class="text-muted">Sign in to continue.</p>
-                        </div>
-                        <div class="p-2 mt-4">
-                            <form method="POST" action="{{ route('login') }}" autocomplete="off">
-                                @csrf
+                <label><x-site.icon name="mail" /><span>Email</span><input id="email" type="email" name="email" placeholder=" " value="{{ old('email') }}" autocomplete="username" required autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror></label>
+                @error('email')
+                    <p class="form-error" id="email-error" role="alert">{{ $message }}</p>
+                @enderror
 
-                                <div class="mb-3">
-                                    <label class="form-label" for="username">Email</label>
-                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required placeholder="Enter email" autofocus>
-                                    @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                    @enderror
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label" for="userpassword">Password</label>
-                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required placeholder="Enter password">
-                                    @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                    @enderror
-                                </div>
-
-                                <div class="mt-3 text-end">
-                                    <button class="btn btn-primary w-sm waves-effect waves-light" type="submit">Log In</button>
-                                </div>
-                            </form>
-                        </div>
-
-                    </div>
+                <div class="secret">
+                    <label><x-site.icon name="lock" /><span>Password</span><input id="password" type="password" name="password" placeholder=" " autocomplete="current-password" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror></label>
+                    <button type="button" aria-label="Show password" aria-pressed="false" aria-controls="password"><x-site.icon name="eye" /></button>
                 </div>
-            </div>
-        </div>
-        <!-- end row -->
-    </div>
-    <!-- end container -->
-</div>
-@endsection
+                @error('password')
+                    <p class="form-error" id="password-error" role="alert">{{ $message }}</p>
+                @enderror
+
+                <button class="btn btn-primary" type="submit">Log In</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="{{ asset('assets/site/site.js') }}?v={{ filemtime(public_path('assets/site/site.js')) }}" defer></script>
+</body>
+
+</html>

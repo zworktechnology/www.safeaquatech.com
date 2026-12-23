@@ -5,9 +5,11 @@
 
     // Header turns solid once the page moves
     var header = document.querySelector('.site-header');
-    var onScroll = function () { header.classList.toggle('at-top', window.scrollY < 24); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    if (header) {
+        var onScroll = function () { header.classList.toggle('at-top', window.scrollY < 24); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
 
     // Full-screen menu
     var toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
@@ -16,10 +18,12 @@
         document.body.classList.toggle('menu-open', open);
         toggle.setAttribute('aria-expanded', open);
     };
-    toggle.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
-    });
+    if (toggle) {
+        toggle.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
+        });
+    }
 
     // Questions: cards glide to their new places when one opens or closes
     var cards = $$('.faq details');
@@ -69,6 +73,16 @@
             box.appendChild(f);
             b.replaceWith(box);
             f.focus();
+        });
+    });
+
+    // Login: show or hide the password
+    $$('.secret button').forEach(function (b) {
+        var field = document.getElementById(b.getAttribute('aria-controls'));
+        b.addEventListener('click', function () {
+            var show = field.type === 'password';
+            field.type = show ? 'text' : 'password';
+            b.setAttribute('aria-pressed', show);
         });
     });
 
