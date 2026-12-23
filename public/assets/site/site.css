@@ -290,28 +290,20 @@ div.video { border-radius: 0; }
 .pills a { padding: .6rem 1.15rem; border: 1px solid rgb(255 255 255 / .8); border-radius: 999px; background: rgb(255 255 255 / .5); color: var(--navy); font-weight: 500; font-size: 1rem; line-height: 1.4; white-space: nowrap; text-decoration: none; transition: background-color .3s, color .3s; }
 .pills a:hover { background: var(--navy); color: var(--white); }
 .services { background: radial-gradient(50rem 40rem at 0 20%, #d3ecfc, transparent 70%), radial-gradient(50rem 40rem at 100% 75%, #d9e6ff, transparent 70%), #f7fbff; }
-/* Wide and narrow cards swap sides on every row */
-.service-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
-.service { grid-column: span 7; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: clamp(1rem, 2.4vw, 2.5rem); min-height: 372px; padding: clamp(1.5rem, 2.8vw, 2.5rem); overflow: hidden; border-radius: 32px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .4s, translate .4s var(--ease); }
-.service:nth-child(4n + 2), .service:nth-child(4n + 3) { grid-column: span 5; }
-.service:hover { translate: 0 -5px; box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 28px 50px -16px rgb(11 20 87 / .28); }
-.service::before { content: ""; position: absolute; z-index: -1; right: -70px; bottom: -110px; width: 380px; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(200deg, #bfe3fb, var(--ice)); }
-.service:nth-child(4n + 2)::before, .service:nth-child(4n + 3)::before { width: 290px; }
-.service h2 { font: 600 clamp(1.4rem, 2.1vw, 1.85rem)/1.2 var(--body); letter-spacing: -.02em; }
-.service p { margin-top: 1rem; font-size: 1.0625rem; }
-.service a { align-self: end; justify-self: start; display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.5rem; color: var(--navy); font-weight: 600; text-decoration: none; }
-.service a::after { content: ""; position: absolute; inset: 0; border-radius: 32px; }
+/* Equal cards; the shared rows line up pictures, titles, text and buttons across each row */
+.service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; }
+.service { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 1.25rem; padding: .75rem .75rem 1.5rem; border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .4s, translate .4s var(--ease); }
+.service:hover { translate: 0 -6px; box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 28px 50px -16px rgb(11 20 87 / .28); }
+.service > :not(img) { margin-inline: .85rem; }
+.service img { grid-row: 1; width: 100%; height: 270px; padding: 1.5rem; object-fit: contain; border-radius: 20px; background: linear-gradient(180deg, var(--ice), #c3e5fb); }
+.service h2 { margin-top: 1.4rem; font: 600 1.2rem/1.3 var(--body); letter-spacing: -.015em; }
+.service p { margin-top: .7rem; font-size: 1rem; line-height: 1.6; }
+.service a { align-self: end; display: flex; align-items: center; justify-content: space-between; margin-top: 1.4rem; color: var(--navy); font-weight: 600; text-decoration: none; }
+.service a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
 .service a:focus-visible { outline: 0; }
 .service a:focus-visible::after { outline: 3px solid var(--azure); outline-offset: -5px; }
-.service a .icon { width: 44px; height: 44px; padding: 12px; border-radius: 50%; color: var(--white); background: var(--navy); transition: background-color .3s, transform .4s var(--ease); }
-.service:hover a .icon { background: var(--azure); transform: translateX(6px); }
-.service img { grid-area: 1 / 2 / -1 / 3; align-self: center; width: auto; height: 290px; filter: drop-shadow(0 18px 18px rgb(11 20 87 / .2)); transition: scale .6s var(--ease); }
-.service:nth-child(4n + 2) img, .service:nth-child(4n + 3) img { height: 250px; }
-.service:hover img { scale: 1.05; }
-.service:is(:first-child, :last-child) { color: #dcebfa; background: linear-gradient(130deg, var(--azure-dark), var(--navy) 90%); }
-.service:is(:first-child, :last-child)::before { background: linear-gradient(200deg, rgb(143 208 251 / .65), rgb(143 208 251 / .12)); }
-.service:is(:first-child, :last-child) :is(h2, a) { color: var(--white); }
-.service:is(:first-child, :last-child) a .icon { color: var(--navy); background: var(--white); }
+.service a .icon { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--ice); transition: background-color .3s, color .3s; }
+.service:hover a .icon { color: var(--white); background: var(--navy); }
 .service:target { outline: 3px solid var(--azure); outline-offset: 4px; }
 
 /* Filters and products */
@@ -471,10 +463,7 @@ div.video { border-radius: 0; }
     .footer-base .wrap { padding-bottom: 5.75rem; }
     .features { grid-template-columns: 1fr 1fr; gap: 3rem 0; }
     .products { grid-template-columns: repeat(3, 1fr); }
-    .service:nth-child(n) { grid-column: span 6; }
-    .service { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; }
-    .service:nth-child(n) img { grid-area: 1 / 1; justify-self: center; height: 230px; margin-bottom: 1.75rem; }
-    .service:nth-child(n)::before { right: auto; left: 50%; bottom: auto; top: -90px; width: 380px; translate: -50% 0; }
+    .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-contact { grid-template-columns: auto auto; justify-content: space-around; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .footer-brand { grid-column: 1 / -1; grid-row: 1; }
@@ -516,9 +505,8 @@ div.video { border-radius: 0; }
     .needs img { height: 320px; margin-block: -3.5rem -2rem; }
     .block.flip > .photo { order: 0; }
     .products, .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .service:nth-child(n) { grid-column: 1 / -1; }
-    .service { min-height: 0; border-radius: 28px; }
-    .service:nth-child(n) img { height: 200px; }
+    .service-grid { grid-template-columns: minmax(0, 1fr); }
+    .service img { height: 230px; }
     .pills { flex-wrap: nowrap; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; scrollbar-width: none; }
 }
 @media (max-width: 560px) {
