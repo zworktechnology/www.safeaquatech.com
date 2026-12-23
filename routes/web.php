@@ -24,12 +24,16 @@ use App\Http\Controllers\GadsController;
 Route::get('/sitemap.xml', [FrontendController::class, 'sitemap'])->name('sitemap');
 
 Route::get('/', function () {
-    return view('pages.frontend.gads');
-})->name('gads');
-
-Route::get('/index', function () {
     return view('welcome');
 })->name('index');
+
+// Old home page URL
+Route::permanentRedirect('/index', '/');
+
+// Google Ads landing page
+Route::get('/gads', function () {
+    return view('pages.frontend.gads');
+})->name('gads');
 
 Route::get('/redirect', function () {
     return view('redirect');
