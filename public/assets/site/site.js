@@ -21,6 +21,18 @@
         if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
     });
 
+    // Questions: the side-by-side view always shows an answer; the accordion keeps the tapped question in sight
+    var beside = window.matchMedia('(min-width: 1001px)');
+    $$('.faq details').forEach(function (item) {
+        var question = item.querySelector('summary');
+        question.addEventListener('click', function (e) {
+            if (beside.matches && item.open && getComputedStyle(item).display === 'contents') e.preventDefault();
+        });
+        item.addEventListener('toggle', function () {
+            if (item.open && question.getBoundingClientRect().top < header.offsetHeight) question.scrollIntoView();
+        });
+    });
+
     // Solutions: one panel open at a time
     var depths = $$('.depth');
     depths.forEach(function (d) {

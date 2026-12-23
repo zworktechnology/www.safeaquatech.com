@@ -36,17 +36,10 @@
     <x-site.stats products="1000+" />
 
     <section class="section faq">
-        <div class="wrap faq-grid">
-            <div class="faq-panel">
-                <x-site.pool />
-                <h2>Frequently Asked Questions</h2>
-                <div class="actions">
-                    <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
-                    <a class="link" href="tel:+919344330043">+91 93443 30043</a>
-                </div>
-            </div>
+        <div class="wrap">
+            <h2 class="center">Frequently Asked Questions</h2>
             <div class="faq-list">
-                <details open>
+                <details name="faq" open>
                     <summary>What factors should I consider when choosing a water purifier for my home?</summary>
                     <div class="answer">
                         <p>When selecting a water purifier for home, several key factors should be taken into account:</p>
@@ -58,7 +51,7 @@
                         <p>By evaluating these factors carefully, you can make an informed decision and choose the best water purifier for your home's purification needs.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>What is water softener, and why do I need one for my home?</summary>
                     <div class="answer">
                         <p>A water softener is a device that helps remove minerals like calcium and magnesium from hard water, making it softer and gentler on your skin, hair, and appliances. Here's why you might need a water softener for your house:</p>
@@ -69,7 +62,7 @@
                         <p>Looking for water softener installation near you? Contact us for professional installation services and enjoy the benefits of soft water in your home.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>Why is a soft water conditioner essential for home use, and how does it differ from a regular water conditioner?</summary>
                     <div class="answer">
                         <p>A soft water conditioner is crucial for maintaining water quality at home, especially in areas with hard water. Unlike regular water conditioners, a soft water conditioner specifically targets the minerals that cause hardness in water, such as calcium and magnesium. These minerals can lead to limescale buildup in pipes, appliances, and fixtures, reducing their lifespan and efficiency.</p>
@@ -77,7 +70,7 @@
                         <p>The key difference lies in the purpose and functionality: while a regular water conditioner may focus on general water treatment, a soft water conditioner specifically addresses hardness issues, providing you with silky-smooth water for everyday use. Invest in a soft water conditioner today to enjoy the benefits of cleaner, softer water throughout your home.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>What are the key benefits of installing an RO water plant from a reputable water plant company near me?</summary>
                     <div class="answer">
                         <p>Installing an RO water plant, also known as a reverse osmosis plant, from a trusted water plant company near you offers numerous advantages for your water purification needs.</p>
@@ -87,7 +80,7 @@
                         <p>In summary, investing in an RO water plant from a reliable water plant company near you is a smart choice for enjoying safe, clean, and affordable drinking water while contributing positively to environmental conservation.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>Why should I choose a water purifier machine over relying on tap water, and where can I find a reputable water purifier shop nearby?</summary>
                     <div class="answer">
                         <p>A water purifier machine is essential for ensuring the purity and safety of your drinking water, especially when compared to tap water. Tap water can contain various contaminants like chemicals, heavy metals, and microorganisms, which can be harmful to your health if consumed regularly. By investing in a high-quality water purifier machine, you can effectively remove these impurities and enjoy clean, safe drinking water at home.</p>
@@ -95,7 +88,7 @@
                         <p>At CleanWater Solutions, we specialize in top-of-the-line water purifiers and offer expert guidance to help you find the perfect solution for your home. Visit our shop today to explore our range of water purifier machines and enjoy peace of mind knowing that your drinking water is pure and safe for consumption.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>How can I find reliable RO installation services near me for a reverse osmosis filter for home?</summary>
                     <div class="answer">
                         <p>If you're looking for a trusted provider of RO installation services near you to install a reverse osmosis filter for home, you're in the right place. Our company specializes in RO filter installation and is committed to delivering high-quality solutions for clean, purified water right in your home.</p>
@@ -108,7 +101,7 @@
                         <p>Don't compromise on the quality of your drinking water. Contact us today for reliable RO installation services near you and experience the difference of clean, purified water right from your tap.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>What is the best water filter for hard water and iron removal in a home filter system, and where can I find a reliable drinking water filter near me?</summary>
                     <div class="answer">
                         <p>When it comes to tackling hard water issues and removing iron from your home's water supply, investing in the right water filter system is crucial. The water filter for hard water and iron removal filter you choose should effectively address these specific concerns while providing clean, safe drinking water for your family.</p>
@@ -118,7 +111,7 @@
                         <p>In summary, to effectively address hard water and iron issues in your home, opt for a comprehensive home filter system that includes a water filter for hard water and iron removal capabilities. Research local suppliers to find a reliable drinking water filter near me that meets your needs and delivers clean, healthy water for your household.</p>
                     </div>
                 </details>
-                <details>
+                <details name="faq">
                     <summary>What are the Benefits of UV Water Purifiers in the Best Water Purifiers for Home?</summary>
                     <div class="answer">
                         <p>UV water purifiers are an integral part of the best water purifiers for home due to their unique advantages in ensuring safe and clean drinking water. Here's why UV water purifiers stand out:</p>
