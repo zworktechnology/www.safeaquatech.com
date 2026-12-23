@@ -146,20 +146,21 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .served-list a:is(:hover, :focus-visible) .niche::before { translate: -50% -50%; }
 .served-list a:is(:hover, :focus-visible) img { translate: 0 -8px; }
 
-/* About: a panorama that pours into the text below */
+/* About: photo with a card of water laid over it */
 .photo { overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
-.about-photo { position: relative; height: clamp(440px, 52vw, 820px); overflow: hidden; }
-.about-photo img { width: 100%; height: calc(100% - 6px); transform-origin: 50% 100%; object-fit: cover; object-position: 50% 55%; }
-.about-photo .waves { fill: var(--white); }
+.about-grid { display: grid; grid-template-columns: repeat(12, 1fr); }
+.about-photo { grid-area: 1 / 5 / 2 / 13; height: clamp(420px, 42vw, 580px); overflow: hidden; border-radius: 0 clamp(120px, 18vw, 240px) 0 0; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.about-card { grid-area: 1 / 1 / 2 / 7; z-index: 1; align-self: end; position: relative; isolation: isolate; margin-bottom: clamp(-3.5rem, -4vw, -2rem); padding: clamp(1.75rem, 3.6vw, 3.25rem); overflow: hidden; }
+.about-card h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+.about-card .lead { margin-top: 1.25rem; font-size: clamp(1.05rem, 1.3vw, 1.15rem); line-height: 1.65; color: var(--navy); }
+.pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gap); margin-top: clamp(5rem, 8vw, 7rem); }
+.pair h3 { font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.18; }
+.pair p { margin-top: .9rem; }
 .waves path { opacity: 1; }
 .waves path:nth-child(1) { fill: #7cc5f3; }
 .waves path:nth-child(2) { fill: var(--azure); }
-.about-text { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 5.5rem) var(--gap); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section); }
-.pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem var(--gap); }
-.pair > div { padding-top: 1.75rem; border-top: 1px solid var(--navy); }
-.pair h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.18; }
-.pair p { margin-top: 1rem; }
 
 /* How we work */
 .work { color: #c6dbf2; background: var(--navy); }
@@ -425,7 +426,7 @@ div.video { aspect-ratio: 16 / 9; border-radius: 0; }
     .hero .actions { justify-content: center; }
     .stats dl { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 1.75rem 1rem; }
     .stats dl > div { flex-direction: column-reverse; gap: .2rem; }
-    .opening, .about-text, .pair, .advanced, .intro, .split, .topics, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .opening, .pair, .advanced, .intro, .split, .topics, .contact-grid { grid-template-columns: minmax(0, 1fr); }
     .depths { flex-direction: column; height: auto; }
     .depth, .depth.open { flex: none; min-height: 0; padding-bottom: 1.75rem; }
     .depth button::after { content: none; }
@@ -433,7 +434,9 @@ div.video { aspect-ratio: 16 / 9; border-radius: 0; }
     .depth p { width: auto; margin: .75rem 1.25rem 0; opacity: 1; visibility: visible; }
     .depth img, .depth.open img { position: static; height: 250px; margin: 1.25rem auto 0; translate: none; }
     .served-list { grid-template-columns: 1fr 1fr; }
-    .about-photo { height: 110vw; max-height: 560px; }
+    .about-photo { grid-area: 1 / 1 / 2 / -1; height: 84vw; }
+    .about-card { grid-area: 2 / 1 / 3 / -1; margin: -3rem 1.25rem 0 0; }
+    .pair { margin-top: 2.75rem; }
     .advanced aside { position: static; }
     .ring { width: min(100%, 300px); margin-inline: auto; }
     .block.flip > .photo { order: 0; }
