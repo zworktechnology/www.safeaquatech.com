@@ -3,27 +3,27 @@
 @section('content')
     <x-site.page-hero title="About Us" />
 
-    <section class="section" >
+    <section class="section">
         <div class="wrap">
             <h2 class="center">Drink The Difference</h2>
             <div class="features">
                 <div>
-                    <x-site.icon name="filter" />
+                    <x-site.glass icon="filter" level="34" />
                     <h3>Advanced Filtration Technology</h3>
                     <p>Cutting-edge tech for water purity. Our systems guarantee health-conscious hydration, sip after sip.</p>
                 </div>
                 <div>
-                    <x-site.icon name="home" />
+                    <x-site.glass icon="home" level="48" />
                     <h3>Direct to Your Home</h3>
                     <p>Seamless doorstep delivery. Enjoy pure water convenience with our purifiers delivered right to you</p>
                 </div>
                 <div>
-                    <x-site.icon name="drop" />
+                    <x-site.glass icon="drop" level="62" />
                     <h3>Enhanced Well-being</h3>
                     <p>Revitalize your health. Our purifiers nurture vitality, embracing a lifestyle of freshness and wellness</p>
                 </div>
                 <div>
-                    <x-site.icon name="support" />
+                    <x-site.glass icon="support" level="76" />
                     <h3>Always Support</h3>
                     <p>Reliable assistance at all times. We're here to answer your queries and meet your water needs</p>
                 </div>
