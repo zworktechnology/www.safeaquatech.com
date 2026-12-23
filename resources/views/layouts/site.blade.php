@@ -109,9 +109,9 @@
                     @endforeach
                 </nav>
                 <div class="social">
-                    <a href="https://www.facebook.com/safeaquatech.tpj" target="_blank" rel="noopener" aria-label="Facebook"><x-site.icon name="facebook" /></a>
-                    <a href="https://www.instagram.com/safeaquatech.tpj" target="_blank" rel="noopener" aria-label="Instagram"><x-site.icon name="instagram" /></a>
-                    <a href="https://www.youtube.com/@safeaquatech_tpj" target="_blank" rel="noopener" aria-label="YouTube"><x-site.icon name="youtube" /></a>
+                    <a href="https://www.facebook.com/safeaquatech.official" target="_blank" rel="noopener" aria-label="Facebook"><x-site.icon name="facebook" /></a>
+                    <a href="https://www.instagram.com/safeaquatech.official/" target="_blank" rel="noopener" aria-label="Instagram"><x-site.icon name="instagram" /></a>
+                    <a href="https://www.youtube.com/@safeaquatech.official" target="_blank" rel="noopener" aria-label="YouTube"><x-site.icon name="youtube" /></a>
                 </div>
             </div>
             <div>
