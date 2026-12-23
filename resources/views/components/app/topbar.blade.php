@@ -40,10 +40,6 @@
                 </button>
             </div> --}}
 
-            <a href="{{ route('index') }}" class="d-flex align-items-center px-2">
-                <img src="{{ asset('assets/frontend/images/logo.webp') }}" alt="Safe Aqua Tech – home" width="144" height="48">
-            </a>
-
             <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <span class="d-none d-xl-inline-block ms-1 fw-medium font-size-15">{{ auth()->user()->name }}</span>
