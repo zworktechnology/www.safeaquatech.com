@@ -414,14 +414,24 @@ div.video { border-radius: 0; }
 .tiles a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
 .panel { overflow: hidden; border-radius: 32px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); }
-/* Boxed fields for the contact form */
-.form.panel { gap: 1.35rem 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
-.form.panel label { gap: .5rem; font-size: 1rem; }
-.form.panel :is(input, textarea) { padding: .85rem 1.1rem; border: 1px solid #8a9cbb; border-radius: 16px; font-size: 1.0625rem; background: #f7fbff; transition: border-color .3s, box-shadow .3s, background-color .3s; }
-.form.panel :is(input, textarea):hover { border-color: var(--azure); }
-.form.panel :is(input, textarea):focus { border-color: var(--azure); background: var(--white); box-shadow: 0 0 0 4px rgb(11 127 216 / .16); }
-.form.panel textarea { min-height: 170px; }
-.form.panel .btn { justify-self: stretch; min-height: 58px; }
+/* Contact form: icon and label sit inside the field; the label moves up once there is text */
+.form.panel { gap: 1rem; padding: clamp(1.25rem, 2.6vw, 2.25rem); grid-template-rows: auto auto 1fr; }
+.form.panel label { position: relative; display: block; cursor: text; }
+.form.panel label .icon { position: absolute; z-index: 1; left: .7rem; top: .7rem; width: 44px; height: 44px; padding: 12px; border-radius: 13px; color: var(--azure-dark); background: var(--white); pointer-events: none; transition: color .3s, background-color .3s; }
+.form.panel label span { position: absolute; z-index: 1; left: 4.35rem; right: .75rem; top: .62rem; overflow: hidden; font-size: .8125rem; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; color: #46517a; pointer-events: none; transition: top .25s var(--ease), font-size .25s var(--ease), color .25s; }
+.form.panel label:has(:placeholder-shown:not(:focus)) span { top: 1.28rem; font-size: 1rem; color: var(--navy); }
+.form.panel :is(input, textarea) { display: block; height: 66px; padding: 1.7rem 1rem .5rem 4.35rem; border: 1.5px solid transparent; border-radius: 20px; font-weight: 500; font-size: 1.0625rem; background: #eaf4fc; transition: border-color .3s, box-shadow .3s, background-color .3s; }
+.form.panel :is(input, textarea):hover { background: #dfeffb; }
+.form.panel :is(input, textarea):focus { border-color: var(--azure); background: var(--white); box-shadow: 0 0 0 4px rgb(11 127 216 / .14); }
+.form.panel label:focus-within .icon { color: var(--white); background: linear-gradient(140deg, #35a6f2, var(--azure-dark)); }
+.form.panel label:focus-within span { color: var(--azure-dark); }
+.form.panel textarea { height: 100%; min-height: 220px; padding-top: 1.9rem; line-height: 1.55; resize: none; }
+.form.panel .cf-turnstile { margin-top: -.6rem; }
+.form.panel .btn { justify-self: stretch; justify-content: space-between; min-height: 66px; padding: .5rem .6rem .5rem 1.75rem; font-size: 1.0625rem; background: linear-gradient(100deg, var(--azure-dark), var(--navy) 80%); }
+.form.panel .btn::after { content: ""; flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1457' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 22px no-repeat; transition: translate .4s var(--ease); }
+.form.panel .btn:hover { background: linear-gradient(100deg, var(--azure), var(--navy)); }
+.form.panel .btn:hover::after { translate: 4px 0; }
+@media (max-width: 1100px) { .form.panel { grid-template-rows: none; } .form.panel .half { grid-column: 1 / -1; } }
 .form { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.25rem 2rem; }
 .form > * { grid-column: 1 / -1; }
 .form .half { grid-column: span 3; }

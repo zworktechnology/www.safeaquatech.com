@@ -19,11 +19,11 @@
             <div class="contact-grid">
                 <form class="form contact_form panel" method="POST" action="{{ route('contact.store') }}" autocomplete="on">
                     @csrf
-                    <label class="half"><span>Full Name <i>*</i></span><input name="name" autocomplete="name" required value="{{ old('name') }}"></label>
-                    <label class="half"><span>Email <i>*</i></span><input name="email" type="email" autocomplete="email" required value="{{ old('email') }}"></label>
-                    <label class="half"><span>Phone Number <i>*</i></span><input name="phone" type="tel" autocomplete="tel" required value="{{ old('phone') }}"></label>
-                    <label class="half"><span>Subject <i>*</i></span><input name="subject" required value="{{ old('subject') }}"></label>
-                    <label><span>How can we help you? <i>*</i></span><textarea name="message" required>{{ old('message') }}</textarea></label>
+                    <label class="half"><x-site.icon name="user" /><span>Full Name <i>*</i></span><input name="name" placeholder=" " autocomplete="name" required value="{{ old('name') }}"></label>
+                    <label class="half"><x-site.icon name="mail" /><span>Email <i>*</i></span><input name="email" placeholder=" " type="email" autocomplete="email" required value="{{ old('email') }}"></label>
+                    <label class="half"><x-site.icon name="phone" /><span>Phone Number <i>*</i></span><input name="phone" placeholder=" " type="tel" autocomplete="tel" required value="{{ old('phone') }}"></label>
+                    <label class="half"><x-site.icon name="pen" /><span>Subject <i>*</i></span><input name="subject" placeholder=" " required value="{{ old('subject') }}"></label>
+                    <label><x-site.icon name="chat" /><span>How can we help you? <i>*</i></span><textarea name="message" placeholder=" " required>{{ old('message') }}</textarea></label>
 
                     @error('captcha')
                         <p class="form-error" role="alert">{{ $message }}</p>
