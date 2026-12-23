@@ -86,7 +86,7 @@
         });
     });
 
-    // Category chips (products, blog)
+    // Category chips (products)
     $$('.chips').forEach(function (chips) {
         var items = $$('[data-cat]', document.getElementById(chips.dataset.for));
         var tabs = $$('button', chips), list = document.getElementById(chips.dataset.for);
@@ -116,6 +116,42 @@
         var fromHash = function () {
             var m = location.hash.match(/^#cat-(.+)$/);
             if (m && $$('button', chips).some(function (b) { return b.value === m[1]; })) pick(m[1]);
+        };
+        window.addEventListener('hashchange', fromHash);
+        fromHash();
+    });
+
+    // Blog categories: a side panel, or a dropdown on small screens
+    $$('.cats').forEach(function (panel) {
+        var list = document.getElementById(panel.dataset.for), items = $$('[data-cat]', list);
+        var box = panel.querySelector('.cats-list'), options = $$('button', box), opener = panel.querySelector('.cats-toggle');
+        var open = function (on) { opener.setAttribute('aria-expanded', on); };
+        var isOpen = function () { return opener.getAttribute('aria-expanded') === 'true'; };
+        var pick = function (cat) {
+            var on = options.filter(function (b) { return b.value === cat; })[0];
+            if (!on) return;
+            options.forEach(function (b) { b.setAttribute('aria-pressed', b === on); });
+            items.forEach(function (i) { i.hidden = cat !== 'all' && i.dataset.cat !== cat; });
+            opener.querySelector('b').textContent = on.querySelector('span').textContent;
+            // Keep the choice visible in a long list
+            if (on.offsetTop < box.scrollTop || on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = on.offsetTop - 60;
+        };
+        opener.addEventListener('click', function () { open(!isOpen()); });
+        box.addEventListener('click', function (e) {
+            var b = e.target.closest('button');
+            if (!b) return;
+            pick(b.value);
+            if (isOpen()) { open(false); opener.focus({ preventScroll: true }); }
+            // Far down the page, go back to where the posts start
+            var side = panel.getBoundingClientRect(), top = list.getBoundingClientRect().top;
+            var under = list.getBoundingClientRect().left > side.left ? 112 : side.bottom + 20;
+            if (top < under) window.scrollBy({ top: top - under, behavior: 'instant' });
+        });
+        document.addEventListener('click', function (e) { if (!panel.contains(e.target)) open(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { open(false); opener.focus(); } });
+        var fromHash = function () {
+            var m = location.hash.match(/^#cat-(.+)$/);
+            if (m) pick(m[1]);
         };
         window.addEventListener('hashchange', fromHash);
         fromHash();
