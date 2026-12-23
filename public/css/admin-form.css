@@ -1,0 +1,50 @@
+/* Admin forms: white cards, clear labels, sticky save bar */
+.aform { --navy: #0b1457; --azure: #0b7fd8; --edge: #d3e0ec; color: var(--navy); }
+.main-content:has(.aform) { overflow: clip; }
+.aform :is(input, textarea, .aform-drop) { scroll-margin-top: 170px; }
+.aform-head { position: sticky; z-index: 5; top: 70px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: -24px -12px 1rem; padding: 1rem 12px; background: rgb(245 246 248 / .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.aform-head h4 { margin: 0; font-weight: 600; font-size: 1.5rem; color: var(--navy); }
+.aform-head > div { display: flex; gap: .6rem; }
+.aform-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.5rem; border: 1px solid var(--navy); border-radius: 12px; font-weight: 600; font-size: .95rem; white-space: nowrap; color: #fff; background: var(--navy); transition: background-color .25s, border-color .25s; }
+.aform-btn:hover { color: #fff; border-color: #0768b4; background: #0768b4; }
+.aform-btn.ghost { color: var(--navy); border-color: var(--edge); background: #fff; }
+.aform-btn.ghost:hover { border-color: var(--azure); }
+.aform-btn:focus-visible { outline: 3px solid var(--azure); outline-offset: 2px; }
+.aform-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.25rem; align-items: start; }
+.aform-card { margin-bottom: 1.25rem; padding: 1.5rem; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 12px 28px -16px rgb(11 20 87 / .2); }
+.aform-card label { display: block; margin: 1.25rem 0 .45rem; font-weight: 600; font-size: .925rem; color: var(--navy); }
+.aform-card label:first-child { margin-top: 0; }
+.aform-card label i { font-style: normal; color: #c02a1d; }
+.aform .form-control { min-height: 48px; padding: .65rem .95rem; border: 1.5px solid var(--edge); border-radius: 12px; font-size: 1rem; color: var(--navy); background: #f8fbfe; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.aform .form-control.big { min-height: 56px; font-weight: 600; font-size: 1.15rem; }
+.aform .form-control::placeholder { color: #65779a; font-weight: 400; }
+.aform .form-control:hover { border-color: #9cc9ec; }
+.aform .form-control:focus { border-color: var(--azure); background: #fff; box-shadow: 0 0 0 4px rgb(11 127 216 / .13); }
+.aform textarea.form-control { resize: vertical; line-height: 1.6; }
+.aform-error { margin: .6rem 0 0; font-weight: 600; color: #b42318; }
+
+/* Picture picker: the real file input covers the box, so clicking and dropping both work */
+.aform-drop { position: relative; overflow: hidden; display: grid; align-content: center; min-height: 190px; border: 2px dashed #a9cbe6; border-radius: 16px; text-align: center; background: #f1f8fe; transition: border-color .2s, background-color .2s; }
+.aform-drop:hover, .aform-drop.over, .aform-drop:focus-within { border-color: var(--azure); background: #e6f4fc; }
+.aform-drop:focus-within { box-shadow: 0 0 0 4px rgb(11 127 216 / .13); }
+.aform-drop img { width: 100%; height: 190px; object-fit: contain; background: #fff; }
+.aform-drop p { margin: 0; padding: .9rem; }
+.aform-drop p i { display: block; margin-bottom: .25rem; font-size: 2.2rem; line-height: 1.2; color: var(--azure); }
+.aform-drop.filled p i { display: none; }
+.aform-drop b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.aform-drop span { font-size: .9rem; color: #46517a; }
+.aform-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* Dropdown and text editor, matched to the fields */
+.aform .select2-container--default .select2-selection--single { height: 48px !important; padding-left: .45rem; border: 1.5px solid var(--edge) !important; border-radius: 12px; background: #f8fbfe; }
+.aform .select2-container--default.select2-container--open .select2-selection--single, .aform .select2-container--default.select2-container--focus .select2-selection--single { border-color: var(--azure) !important; }
+.aform .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 45px !important; font-size: 1rem !important; color: var(--navy); }
+.aform .select2-container--default .select2-selection--single .select2-selection__arrow { top: 0; right: .5rem; height: 45px !important; }
+.aform .tox-tinymce { border: 1.5px solid var(--edge); border-radius: 14px; }
+
+@media (max-width: 1199px) { .aform-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (max-width: 575px) {
+    .aform-card { padding: 1.1rem; border-radius: 16px; }
+    .aform-head h4 { font-size: 1.2rem; }
+    .aform-btn { min-height: 44px; padding: 0 1rem; }
+}
