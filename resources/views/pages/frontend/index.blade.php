@@ -112,27 +112,38 @@
 
     <section class="section">
         <div class="wrap advanced">
-            <aside>
-                <h2>Advanced Water Treatment Solutions</h2>
-                <div class="ring">
-                    <svg viewBox="-100 -100 200 200" aria-hidden="true">
-                        @for ($i = 0; $i < 22; $i++)
-                            <path transform="rotate({{ round($i * 360 / 22, 2) }})" d="M0-96c4 7 6.500 11 6.500 15a6.500 6.500 0 0 1-13 0c0-4 2.500-8 6.500-15z" />
-                        @endfor
-                    </svg>
-                    <p><strong>22</strong> water molecular test</p>
+            <div class="lab">
+                <div>
+                    <h2>Advanced Water Treatment Solutions</h2>
+                    <p class="lead">For industrial or home needs, our industrial water treatment solutions ensure high efficiency and reliability. We specialize for testing <b>(22 water molecular test)</b> the water for which kind of purifying process is suitable for the each &amp; every customer and installation of reverse osmosis plant, and water softener systems for home or business.</p>
                 </div>
-            </aside>
-            <div class="stack">
-                <p class="lead">For industrial or home needs, our industrial water treatment solutions ensure high efficiency and reliability. We specialize for testing <b>(22 water molecular test)</b> the water for which kind of purifying process is suitable for the each &amp; every customer and installation of reverse osmosis plant, and water softener systems for home or business.</p>
-                <p>Explore a range of water purification solutions to fit your needs. Aquaguard water purifier Trichy offer reliable options, including RO water purifier in Trichy models for comprehensive filtration.</p>
-                <p>Looking to tackle hard water issues? Consider a hard water filter for house or a hard water softener. These can improve everything from water softener for bathing to the performance of your appliances. Intrigued by the benefits of softened water? Research the Alkara water softener and read Alkara water softener reviews.</p>
-                <p>Thinking about an alkaline and copper water purifier? We can help you to find the perfect fit for your home in Trichy! Let's ensure you have access to clean, healthy water.</p>
-                <ul class="checks">
-                    <li><x-site.icon name="check" /><span><strong>Wide range of products and services:</strong> We cater to all your water treatment needs, from domestic to industrial applications.</span></li>
-                    <li><x-site.icon name="check" /><span><strong>Expert advice:</strong> Our team of experienced professionals will help you choose the right solution for your specific requirements.</span></li>
-                    <li><x-site.icon name="check" /><span><strong>Quality &amp; Reliability:</strong> We only use top-quality products and provide reliable installation and maintenance services.</span></li>
-                </ul>
+                <p class="lab-count"><strong>22</strong> water molecular test</p>
+                <div class="tubes" aria-hidden="true">
+                    @for ($i = 0; $i < 22; $i++)
+                        <i style="--fill: {{ round(58 + 26 * sin($i * 0.75)) }}%; --wait: -{{ $i * 0.35 }}s"></i>
+                    @endfor
+                </div>
+            </div>
+            <div class="needs">
+                <div>
+                    <p>Explore a range of water purification solutions to fit your needs. Aquaguard water purifier Trichy offer reliable options, including RO water purifier in Trichy models for comprehensive filtration.</p>
+                    <img src="{{ asset('assets/frontend/images/product/1.2.webp') }}" alt="" width="169" height="307" loading="lazy">
+                </div>
+                <div>
+                    <p>Looking to tackle hard water issues? Consider a hard water filter for house or a hard water softener. These can improve everything from water softener for bathing to the performance of your appliances. Intrigued by the benefits of softened water? Research the Alkara water softener and read Alkara water softener reviews.</p>
+                    <img src="{{ asset('assets/frontend/images/product/4.1.webp') }}" alt="" width="169" height="307" loading="lazy">
+                </div>
+                <div>
+                    <p>Thinking about an alkaline and copper water purifier? We can help you to find the perfect fit for your home in Trichy! Let's ensure you have access to clean, healthy water.</p>
+                    <img src="{{ asset('assets/frontend/images/product/1.7.webp') }}" alt="" width="169" height="307" loading="lazy">
+                </div>
+            </div>
+            <ul class="checks">
+                <li><x-site.icon name="check" /><span><strong>Wide range of products and services</strong> We cater to all your water treatment needs, from domestic to industrial applications.</span></li>
+                <li><x-site.icon name="check" /><span><strong>Expert advice</strong> Our team of experienced professionals will help you choose the right solution for your specific requirements.</span></li>
+                <li><x-site.icon name="check" /><span><strong>Quality &amp; Reliability</strong> We only use top-quality products and provide reliable installation and maintenance services.</span></li>
+            </ul>
+            <div class="covered">
                 <p>Whether you need a reliable water purifier for home or a <a href="{{ route('soft-water-conditioner') }}">soft water conditioner</a> for enhanced water quality, we have you covered.</p>
                 <p>Our range includes advanced water conditioners specifically for home use, ensuring that every drop of water you use is clean, safe, and free from impurities. With our expertise in water purification, we offer a wide selection of water purifiers to suit your needs.</p>
             </div>
