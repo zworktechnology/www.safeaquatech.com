@@ -35,18 +35,6 @@
         d.querySelector('button').addEventListener('focus', open);
     });
 
-    // Services list changes the picture beside it
-    var served = $$('.served-list a'), stage = $$('.served-stage img');
-    served.forEach(function (a, i) {
-        var show = function () {
-            served.forEach(function (o) { o.classList.toggle('on', o === a); });
-            stage.forEach(function (o, j) { o.classList.toggle('show', i === j); });
-        };
-        a.addEventListener('pointerenter', show);
-        a.addEventListener('focus', show);
-        if (!i) show();
-    });
-
     // Reviews: faces pick the quote, swiping works too
     var track = document.querySelector('.voice-track');
     if (track) {

@@ -72,22 +72,15 @@
 
     <section class="section served">
         <div class="wrap">
-            <h2>Water Served in Style</h2>
-            <div class="served-grid">
-                <ul class="served-list">
-                    @foreach ($services as $i => $service)
-                        <li><a href="{{ route('service') }}#{{ Str::slug($service) }}" data-i="{{ $i }}">
-                            <img src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy">
-                            <span>{{ $service }}</span><x-site.icon name="arrow" />
-                        </a></li>
-                    @endforeach
-                </ul>
-                <div class="served-stage" aria-hidden="true">
-                    @foreach ($services as $i => $service)
-                        <img @class(['show' => $i === 0]) src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy">
-                    @endforeach
-                </div>
-            </div>
+            <h2 class="center">Water Served in Style</h2>
+            <ul class="served-list">
+                @foreach ($services as $i => $service)
+                    <li><a href="{{ route('service') }}#{{ Str::slug($service) }}">
+                        <span class="niche"><img src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy"></span>
+                        <span>{{ $service }}</span>
+                    </a></li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
