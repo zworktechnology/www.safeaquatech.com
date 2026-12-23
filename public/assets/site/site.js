@@ -58,20 +58,6 @@
         d.querySelector('button').addEventListener('focus', open);
     });
 
-    // Services page: mark the service being read
-    var index = $$('.service-index a');
-    if (index.length) {
-        var spy = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                index.forEach(function (a) {
-                    if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        $$('.service').forEach(function (s) { spy.observe(s); });
-    }
-
     // Video loads only when asked for
     $$('.video[data-youtube]').forEach(function (b) {
         b.addEventListener('click', function () {
