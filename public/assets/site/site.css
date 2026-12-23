@@ -292,8 +292,7 @@ div.video { border-radius: 0; }
 .services { background: radial-gradient(50rem 40rem at 0 20%, #d3ecfc, transparent 70%), radial-gradient(50rem 40rem at 100% 75%, #d9e6ff, transparent 70%), #f7fbff; }
 /* Equal cards; the shared rows line up pictures, titles, text and buttons across each row */
 .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; }
-.service { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 1.25rem; padding: .75rem .75rem 1.5rem; border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .4s, translate .4s var(--ease); }
-.service:hover { translate: 0 -6px; box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 28px 50px -16px rgb(11 20 87 / .28); }
+.service { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 1.25rem; padding: .75rem .75rem 1.5rem; border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: box-shadow .5s, scale .3s var(--ease); }
 .service > :not(img) { margin-inline: .85rem; }
 .service img { grid-row: 1; width: 100%; height: 270px; padding: 1.5rem; object-fit: contain; border-radius: 20px; background: linear-gradient(180deg, var(--ice), #c3e5fb); }
 .service h2 { margin-top: 1.4rem; font: 600 1.2rem/1.3 var(--body); letter-spacing: -.015em; }
@@ -303,7 +302,27 @@ div.video { border-radius: 0; }
 .service a:focus-visible { outline: 0; }
 .service a:focus-visible::after { outline: 3px solid var(--azure); outline-offset: -5px; }
 .service a .icon { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--ice); transition: background-color .3s, color .3s; }
-.service:hover a .icon { color: var(--white); background: var(--navy); }
+/* Hover: water rises through the card and the product comes forward */
+.service::before {
+    content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 200%; height: calc(100% + 60px);
+    background: linear-gradient(#1583d6, var(--azure-dark) 45%, var(--navy));
+    --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C50 -4 150 -4 200 12S350 28 400 12V24H0Z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--wave-shape) 0 0 / 50% 28px repeat-x, linear-gradient(#000, #000) 0 26px / 100% 100% no-repeat;
+    mask: var(--wave-shape) 0 0 / 50% 28px repeat-x, linear-gradient(#000, #000) 0 26px / 100% 100% no-repeat;
+    transform: translate(0, 100%); transition: transform .9s var(--ease);
+}
+.service h2, .service p, .service a { transition: color .45s; }
+.service img { transition: scale .7s var(--ease); }
+.service a .icon { transition: background-color .4s, color .4s, translate .5s var(--ease); }
+@media (hover: hover) {
+    .service:hover { box-shadow: 0 30px 54px -18px rgb(11 20 87 / .5); }
+    .service:hover::before { transform: translate(-50%, -45px); }
+    .service:hover :is(h2, a) { color: var(--white); }
+    .service:hover p { color: #dcebfa; }
+    .service:hover img { scale: 1.03; }
+    .service:hover a .icon { color: var(--navy); background: var(--white); translate: 4px 0; }
+}
+.service:active { scale: .985; }
 .service:target { outline: 3px solid var(--azure); outline-offset: 4px; }
 
 /* Filters and products */
