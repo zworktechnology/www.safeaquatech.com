@@ -19,7 +19,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Text:wght@400..700&display=swap">
     <link rel="stylesheet" href="{{ asset('assets/site/site.css') }}?v={{ filemtime(public_path('assets/site/site.css')) }}">
     @stack('head')
 
@@ -86,15 +86,17 @@
 
     <footer class="site-footer">
         <x-site.waves />
+        <div class="wrap footer-top">
+            <a class="footer-tel" href="tel:+919344330043">+91 93443 30043</a>
+            <ul>
+                <li><a href="mailto:info@safeaquatech.com">info@safeaquatech.com</a></li>
+                <li>Mannarpuram, Tiruchirapalli</li>
+                <li>Mon - Sat - 10.00 am - 7.00 pm</li>
+            </ul>
+        </div>
         <div class="wrap footer-grid">
             <div class="footer-brand">
                 <img src="{{ asset('assets/frontend/images/logo-white.webp') }}" alt="Safe Aqua Tech" width="600" height="200" loading="lazy">
-                <ul class="contact-list">
-                    <li><x-site.icon name="phone" /><a href="tel:+919344330043">+91 93443 30043</a></li>
-                    <li><x-site.icon name="mail" /><a href="mailto:info@safeaquatech.com">info@safeaquatech.com</a></li>
-                    <li><x-site.icon name="pin" /><span>Mannarpuram, Tiruchirapalli</span></li>
-                    <li><x-site.icon name="clock" /><span>Mon - Sat - 10.00 am - 7.00 pm</span></li>
-                </ul>
                 <div class="social">
                     <a href="https://www.facebook.com/safeaquatech.tpj" target="_blank" rel="noopener" aria-label="Facebook"><x-site.icon name="facebook" /></a>
                     <a href="https://www.instagram.com/safeaquatech.tpj" target="_blank" rel="noopener" aria-label="Instagram"><x-site.icon name="instagram" /></a>
