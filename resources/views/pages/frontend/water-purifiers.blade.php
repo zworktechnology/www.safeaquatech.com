@@ -48,7 +48,6 @@
         </section>
 
         <section class="band">
-            <x-site.pool />
             <x-site.waves />
             <div class="wrap">
                 <div>

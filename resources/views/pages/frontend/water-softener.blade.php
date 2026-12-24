@@ -13,7 +13,6 @@
 
     <div class="solution">
         <section class="band">
-            <x-site.pool />
             <x-site.waves />
             <div class="wrap">
                 <figure class="rod"><img src="{{ asset('assets/frontend/images/service/water-softener.webp') }}" alt="Alkara water conditioner tube" width="671" height="1220" loading="lazy"></figure>

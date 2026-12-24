@@ -43,11 +43,11 @@
         </section>
 
         <section class="band">
-            <x-site.pool />
             <x-site.waves />
             <div class="wrap">
                 <div>
-                    <p>Safe Aqua Tech stands as a beacon of trust and reliability in the world of water filtration. Their commitment to providing clean and safe drinking water for your home is unmatched. By choosing Safe Aqua Tech's water filters, you not only ensure the purity of your water but also contribute to a healthier and more sustainable future for your family and the planet. Embrace our <a href="{{ route('water-purifier') }}">advanced filtration</a> solutions and experience the peace of mind that comes with having safe, clean water right at home. Your family's health is our priority, and we deliver on our promise.</p>
+                    <p class="say">Safe Aqua Tech stands as a beacon of trust and reliability in the world of water filtration.</p>
+                    <p>Their commitment to providing clean and safe drinking water for your home is unmatched. By choosing Safe Aqua Tech's water filters, you not only ensure the purity of your water but also contribute to a healthier and more sustainable future for your family and the planet. Embrace our <a href="{{ route('water-purifier') }}">advanced filtration</a> solutions and experience the peace of mind that comes with having safe, clean water right at home. Your family's health is our priority, and we deliver on our promise.</p>
                 </div>
                 <figure><img src="{{ asset('assets/frontend/img/water-filter/2.webp') }}" alt="Three-stage water filter" width="640" height="320" loading="lazy"></figure>
             </div>

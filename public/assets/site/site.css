@@ -447,23 +447,28 @@ div.video { cursor: auto; }
     .tour.live .lens.on { opacity: 1; scale: 1; }
 }
 
-/* A full-width band of deep water with a wave on both edges */
-.band { position: relative; isolation: isolate; overflow-x: clip; margin-block: calc(var(--wave) * .55); padding-block: clamp(2.5rem, 5vw, 4.5rem); color: #dcebfa; background: radial-gradient(52% 50% at 76% 50%, rgb(24 139 226 / .75), transparent), radial-gradient(46% 46% at 12% 54%, rgb(7 104 180 / .7), transparent), var(--navy); }
-.band > .pool { opacity: .5; mix-blend-mode: overlay; mask-image: linear-gradient(transparent, #000 30% 70%, transparent); }
-.band > .waves { bottom: calc(100% - 4px); fill: var(--navy); }
+/* A full-width white shore between two waves; the picture floats on a disc of water */
+.band { position: relative; isolation: isolate; overflow-x: clip; margin-block: calc(var(--wave) * .55); padding-block: clamp(1.5rem, 3vw, 2.75rem); background: var(--white); }
+.band > .waves { bottom: calc(100% - 4px); fill: var(--white); }
+.band > .waves path:nth-child(1) { fill: #c5e6fb; }
+.band > .waves path:nth-child(2) { fill: #e2f3fe; }
 .band > .waves:last-child { bottom: auto; top: calc(100% - 4px); rotate: 180deg; }
-.band > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-.band :is(h2, a) { color: var(--white); }
+.band > .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
 .band h2 { margin-bottom: 1.4rem; }
-.band p { font-size: clamp(1.0625rem, 1.35vw, 1.2rem); line-height: 1.75; }
-.band figure:not([class]) img { width: 100%; border-radius: 28px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .5); }
-.band .lens { --lens: clamp(280px, 31vw, 430px); }
-.band .lens::before { border-color: rgb(255 255 255 / .4); }
-.band .lens::after { border-color: rgb(255 255 255 / .2); }
-.band > .wrap:has(.rod) { grid-template-columns: .62fr 1fr; }
-.rod { position: relative; align-self: stretch; min-height: clamp(260px, 26vw, 360px); }
-.rod img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: clamp(400px, 42vw, 580px); translate: -50% -50%; rotate: 16deg; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .4)); }
-.solution:has(> .band:first-child) { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.band p { font-size: 1.125rem; line-height: 1.75; }
+.band .say { margin-bottom: 1.25rem; font: 400 clamp(1.55rem, 2.2vw, 2.1rem)/1.32 var(--serif); color: var(--navy); text-wrap: balance; }
+.band figure { position: relative; }
+.band figure:not(.lens) { display: grid; place-items: center; padding-block: clamp(3.5rem, 6.5vw, 6rem); }
+.band figure:not(.lens)::before, .band figure:not(.lens)::after { content: ""; position: absolute; z-index: -1; top: 50%; left: 50%; height: 100%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle at 34% 24%, #f4fbff, #d2ecfd 46%, #a3d6f9); }
+.band figure:not(.lens)::after { height: 113%; border: 1px solid rgb(11 127 216 / .3); background: none; animation: swell 4s ease-in-out infinite alternate; }
+.band figure:not([class]) img { width: 100%; border: 10px solid var(--white); border-radius: 34px; box-shadow: 0 30px 60px -22px rgb(11 20 87 / .4); }
+.band .lens { --lens: clamp(280px, 32vw, 450px); margin-block: clamp(2rem, 4vw, 3.5rem); }
+.band > .wrap:has(.rod) { grid-template-columns: .8fr 1fr; }
+.band .rod { min-height: clamp(320px, 33vw, 460px); }
+.rod img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: clamp(400px, 41vw, 570px); translate: -50% -50%; rotate: 16deg; filter: drop-shadow(0 10px 12px rgb(11 20 87 / .3)); }
+.solution:has(> .band:first-child) { padding-top: 0; }
+.band:first-child { margin-top: 0; background: linear-gradient(#f4fafe, var(--white) 14rem); }
+.band:first-child > .waves:first-child { display: none; }
 .solution:has(> .band:last-child) { padding-bottom: 0; }
 .band:last-child { margin-bottom: 0; }
 .solution:has(> .band:last-child) + .cta { padding-top: calc(var(--section) + var(--wave) * .7); }
@@ -482,9 +487,12 @@ div.video { cursor: auto; }
     .solution { --lens: min(300px, 72vw); }
     .tour > div, .piped, .band > .wrap, .band > .wrap:has(.rod) { grid-template-columns: minmax(0, 1fr); }
     .tour > div, .piped { gap: 3.5rem; }
-    .band .lens { --lens: min(270px, 68vw); margin-block: 1.5rem 2rem; }
-    .rod { min-height: 230px; }
-    .rod img { height: 400px; rotate: 62deg; }
+    .band > .wrap { gap: 2.75rem; }
+    .band .lens { --lens: min(270px, 68vw); margin-block: 2rem 2.5rem; }
+    .band .rod { min-height: 280px; margin-top: 1.5rem; }
+    .rod img { height: 370px; }
+    .band figure:not([class]) { margin-block: .75rem 1.75rem; }
+    .band figure:not([class]) img { border-width: 7px; border-radius: 26px; }
     .pipeline li { gap: 1.1rem; }
 }
 
