@@ -103,7 +103,12 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .stats { border-bottom: 1px solid var(--line); }
 .stats dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.5rem; padding-block: clamp(2rem, 4vw, 3.25rem); }
 .stats dl > div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .7rem; }
-.stats dd { font: 400 clamp(2rem, 3.6vw, 3.2rem)/1 var(--serif); color: var(--navy); }
+.stats dd { font: 400 clamp(2rem, 3.6vw, 3.2rem)/1 var(--serif); color: var(--navy); text-align: right; }
+.stats dl > div { transition: opacity .8s, translate .8s var(--ease); }
+.stats dl > div:nth-child(2) { transition-delay: .15s; }
+.stats dl > div:nth-child(3) { transition-delay: .3s; }
+.stats dl > div:nth-child(4) { transition-delay: .45s; }
+.stats.waiting dl > div { opacity: 0; translate: 0 22px; }
 
 /* Solutions, getting deeper from left to right */
 .opening { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.5rem var(--gap); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
@@ -658,6 +663,7 @@ div.video { cursor: auto; }
     .hero .actions { justify-content: center; }
     .stats dl { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 1.75rem 1rem; }
     .stats dl > div { flex-direction: column-reverse; gap: .2rem; }
+    .stats dd { text-align: left; }
     .opening, .pair, .work-grid, .lab, .needs, .checks, .covered, .contact-grid, .sheet.sheet, .points.points, .steps { grid-template-columns: minmax(0, 1fr); }
     .depths { flex-direction: column; height: auto; }
     .depth, .depth.open { flex: none; min-height: 0; padding-bottom: 1.75rem; }

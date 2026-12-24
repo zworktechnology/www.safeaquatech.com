@@ -62,6 +62,34 @@
         d.querySelector('button').addEventListener('focus', open);
     });
 
+    // Stats count up once, when the row scrolls into view
+    if (!still && 'IntersectionObserver' in window) $$('.stats').forEach(function (row) {
+        var items = $$('dd', row).map(function (el) {
+            var text = el.textContent.trim(), end = parseInt(text, 10);
+            if (end) el.textContent = '0' + text.replace(/^\d+/, '');
+            return { el: el, text: text, end: end };
+        });
+        row.classList.add('waiting');
+        new IntersectionObserver(function (e, watcher) {
+            if (!e[0].isIntersecting) return;
+            watcher.disconnect();
+            row.classList.remove('waiting');
+            items.forEach(function (it, i) {
+                if (!it.end) return;
+                // Hold the final width so the labels do not shift
+                var now = it.el.textContent, t0 = performance.now() + i * 150;
+                it.el.textContent = it.text;
+                it.el.style.minWidth = it.el.getBoundingClientRect().width + 'px';
+                it.el.textContent = now;
+                requestAnimationFrame(function tick(t) {
+                    var p = Math.min(1, Math.max(0, (t - t0) / 2000));
+                    it.el.textContent = p < 1 ? Math.round(it.end * (1 - Math.pow(1 - p, 3))) + it.text.replace(/^\d+/, '') : it.text;
+                    if (p < 1) requestAnimationFrame(tick); else it.el.style.minWidth = '';
+                });
+            });
+        }, { threshold: .6 }).observe(row);
+    });
+
     // Video loads only when asked for
     $$('.video[data-youtube]').forEach(function (b) {
         b.addEventListener('click', function () {
