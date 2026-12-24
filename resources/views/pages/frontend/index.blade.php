@@ -62,7 +62,7 @@
             <article class="depth">
                 <h3><button type="button" aria-expanded="false">Industrial Water Treatment Plants</button></h3>
                 <p>We design and install customized water treatment plants for industrial applications, ensuring your water meets all regulatory standards.</p>
-                <img src="{{ asset('assets/frontend/images/product/3.2.webp') }}" alt="" width="169" height="307" loading="lazy">
+                <img class="wide" src="{{ asset('assets/frontend/images/service/industrial-plant.webp') }}" alt="" width="893" height="721" loading="lazy">
             </article>
         </div>
         <div class="wrap guide">
