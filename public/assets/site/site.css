@@ -617,7 +617,20 @@ div.video { cursor: auto; }
 .site-footer a:hover { color: var(--azure-dark); }
 .footer-contact { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.25rem 2rem; }
 .footer-contact li { white-space: nowrap; display: flex; align-items: center; gap: .85rem; font-weight: 500; }
-.footer-contact .icon { width: 48px; height: 48px; padding: 14px; border-radius: 50%; color: var(--azure-dark); background: var(--white); }
+.footer-contact .icon { width: 56px; height: 56px; padding: 15px; overflow: visible; border-radius: 18px; color: var(--white); background: linear-gradient(140deg, #35a6f2, var(--azure-dark)); box-shadow: 0 12px 22px -10px rgb(7 104 180 / .6); transition: translate .45s var(--ease), border-radius .45s var(--ease); }
+.footer-contact a { transition: color .3s; }
+.footer-contact li:is(:hover, :focus-within) .icon { translate: 0 -5px; border-radius: 50%; animation: halo 1.3s ease-out infinite; }
+.footer-contact li:is(:hover, :focus-within) a { color: var(--azure-dark); }
+.footer-contact .icon * { transform-box: view-box; transform-origin: 50% 50%; }
+.footer-contact li:nth-child(1):is(:hover, :focus-within) .icon path { animation: ring 1s ease-in-out infinite; }
+.footer-contact li:nth-child(2) .icon path { transform-origin: 50% 29%; transition: transform .4s var(--ease); }
+.footer-contact li:nth-child(2):is(:hover, :focus-within) .icon path { transform: translateY(-2px) scaleY(-.8); }
+.footer-contact li:nth-child(3):is(:hover, :focus-within) .icon * { animation: hop .9s ease-in-out infinite; }
+.footer-contact li:nth-child(4):is(:hover, :focus-within) .icon path { animation: turn 1.8s linear infinite; }
+@keyframes halo { from { box-shadow: 0 16px 26px -10px rgb(7 104 180 / .7), 0 0 0 0 rgb(11 127 216 / .45); } to { box-shadow: 0 16px 26px -10px rgb(7 104 180 / .7), 0 0 0 10px rgb(11 127 216 / 0); } }
+@keyframes ring { 0%, 55%, 100% { transform: rotate(0); } 8%, 24%, 40% { transform: rotate(-14deg); } 16%, 32%, 48% { transform: rotate(14deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(1px); } 45% { transform: translateY(-4px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
 .footer-grid { display: grid; grid-template-columns: 1fr minmax(0, 480px) 1fr; gap: 3rem clamp(1.5rem, 3vw, 3rem); align-items: center; padding-block: clamp(3rem, 5vw, 4.5rem); }
 .footer-grid > div:last-child { text-align: right; }
 .site-footer h2 { margin-bottom: 1rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: 0; }
@@ -644,7 +657,7 @@ div.video { cursor: auto; }
     .bar { grid-template-columns: auto 1fr; min-height: 74px; }
     .footer-contact { gap: 1.25rem .75rem; }
     .footer-contact li { gap: .6rem; }
-    .footer-contact .icon { width: 40px; height: 40px; padding: 11px; }
+    .footer-contact .icon { width: 46px; height: 46px; padding: 12px; border-radius: 15px; }
     .logo { order: -1; position: relative; z-index: 2; }
     .logo img { width: 180px; }
     .header-side { position: relative; z-index: 2; }
