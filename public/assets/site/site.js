@@ -90,6 +90,65 @@
         }, { threshold: .6 }).observe(row);
     });
 
+    // Customer reviews: a looping row with the middle card lit up
+    $$('.voice-wall').forEach(function (wall) {
+        var cards = $$('figure', wall), nav = wall.nextElementSibling, dots = $$('.voice-dots button', nav);
+        var n = cards.length, half = Math.floor(n / 2), now = 0, timer = 0, from = null, moved = false;
+        var at = cards.map(function (c, i) { return i > half ? i - n : i; });
+        var paint = function () {
+            cards.forEach(function (c, i) {
+                c.style.setProperty('--at', at[i]);
+                c.classList.toggle('on', at[i] === 0);
+                c.classList.toggle('off', Math.abs(at[i]) >= half);
+            });
+            dots.forEach(function (d, i) { if (i === now) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+        };
+        var step = function (dir) {
+            // The hidden card at the end hops to the other side first
+            cards.forEach(function (c, i) {
+                if (at[i] !== -half * dir) return;
+                at[i] = half * dir;
+                c.style.transition = 'none';
+                c.style.setProperty('--at', at[i]);
+                c.getBoundingClientRect();
+                c.style.transition = '';
+            });
+            at = at.map(function (a) { return a - dir; });
+            now = (now + dir + n) % n;
+            paint();
+        };
+        var go = function (by) { for (; by; by -= Math.sign(by)) step(Math.sign(by)); };
+        var pause = function () { clearInterval(timer); timer = 0; };
+        var play = function () { if (!still && !timer) timer = setInterval(function () { if (!document.hidden) step(1); }, 5000); };
+
+        wall.classList.add('deck');
+        wall.scrollLeft = 0;
+        nav.hidden = false;
+        paint();
+        $$('[data-step]', nav).forEach(function (b) { b.addEventListener('click', function () { step(+b.dataset.step); }); });
+        dots.forEach(function (d, i) { d.addEventListener('click', function () { go(at[i]); }); });
+        cards.forEach(function (c, i) { c.addEventListener('click', function () { if (!moved) go(at[i]); }); });
+        wall.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else return;
+            e.preventDefault();
+        });
+        wall.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        wall.addEventListener('pointerdown', function (e) { from = e.clientX; moved = false; });
+        window.addEventListener('pointerup', function (e) {
+            if (from === null) return;
+            var by = e.clientX - from;
+            from = null;
+            if (Math.abs(by) > 40) { moved = true; step(by < 0 ? 1 : -1); }
+        });
+        window.addEventListener('pointercancel', function () { from = null; });
+        var section = wall.closest('section');
+        section.addEventListener('pointerenter', pause);
+        section.addEventListener('pointerleave', play);
+        section.addEventListener('focusin', pause);
+        section.addEventListener('focusout', play);
+        play();
+    });
+
     // Video loads only when asked for
     $$('.video[data-youtube]').forEach(function (b) {
         b.addEventListener('click', function () {

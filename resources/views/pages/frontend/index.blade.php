@@ -163,11 +163,23 @@
             <div class="voice-wall" tabindex="0" role="group" aria-label="Customer reviews">
                 @foreach ($voices as $i => $voice)
                     <figure>
-                        <img src="{{ asset('assets/frontend/img/testimonials/' . $i . '.webp') }}" alt="" width="600" height="600" loading="lazy">
+                        <x-site.icon name="quote" />
                         <blockquote>{{ $voice }}</blockquote>
-                        <figcaption>Happy Customer</figcaption>
+                        <figcaption>
+                            <img src="{{ asset('assets/frontend/img/testimonials/' . $i . '.webp') }}" alt="" width="600" height="600" loading="lazy">
+                            Happy Customer
+                        </figcaption>
                     </figure>
                 @endforeach
+            </div>
+            <div class="voice-nav" hidden>
+                <button type="button" data-step="-1" aria-label="Previous review"><x-site.icon name="arrow" /></button>
+                <div class="voice-dots">
+                    @foreach ($voices as $i => $voice)
+                        <button type="button" aria-label="Show review {{ $i }}"></button>
+                    @endforeach
+                </div>
+                <button type="button" data-step="1" aria-label="Next review"><x-site.icon name="arrow" /></button>
             </div>
         </div>
     </section>
