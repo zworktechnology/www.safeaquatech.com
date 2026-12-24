@@ -258,13 +258,13 @@ div.video { cursor: auto; }
 
 /* Brands */
 .brands { padding-block: clamp(4rem, 8vw, 7rem); }
-.brands-strip { max-width: 1500px; margin: clamp(2.25rem, 4vw, 3.5rem) auto 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.brands-strip { max-width: 1500px; margin: clamp(1rem, 2.5vw, 2.25rem) auto -2.5rem; padding-block: 1.25rem 2.5rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .brands-track { display: flex; width: max-content; animation: glide 60s linear infinite; }
 .brands-strip:hover .brands-track { animation-play-state: paused; }
 .brands ul { display: flex; }
-.brands li { display: grid; place-items: center; width: clamp(156px, 20vw, 270px); height: clamp(100px, 11vw, 150px); margin-right: clamp(.75rem, 1.5vw, 1.25rem); background: linear-gradient(160deg, var(--white) 30%, var(--ice)); border: 1px solid var(--line); border-radius: 0 0 48px 0; transition: border-color .4s; }
-.brands li:hover { border-color: var(--azure); }
-.brands li img { width: auto; max-width: 76%; height: clamp(42px, 4vw, 54px); object-fit: contain; mix-blend-mode: multiply; }
+.brands li { display: grid; place-items: center; width: clamp(176px, 20vw, 280px); aspect-ratio: 9 / 5; margin-right: clamp(.85rem, 1.5vw, 1.4rem); background: var(--white); border: 1px solid #e3eef7; border-radius: clamp(22px, 2.2vw, 30px); box-shadow: 0 16px 30px -16px rgb(11 20 87 / .22); transition: translate .45s var(--ease), box-shadow .45s, border-color .45s; }
+.brands li:hover { translate: 0 -6px; border-color: var(--sky); box-shadow: 0 26px 38px -18px rgb(7 104 180 / .45); }
+.brands li img { width: 88%; height: auto; }
 @keyframes glide { to { transform: translateX(-50%); } }
 
 /* Closing invitation: the pool runs on under the footer's waves */
