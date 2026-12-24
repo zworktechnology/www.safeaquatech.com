@@ -748,7 +748,7 @@ div.video { cursor: auto; }
 .footer-base { position: relative; margin-top: var(--wave); color: #c6dbf2; background: var(--navy); }
 .footer-base .waves { bottom: calc(100% - 4px); fill: var(--navy); }
 .footer-base .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: .75rem 1.5rem; font-size: 1rem; }
-.footer-base a { color: var(--white); text-decoration: underline; }
+.footer-base a { color: var(--white); }
 .site-footer .footer-base a:hover { color: var(--sky); }
 .footer-base :focus-visible { outline-color: var(--sky); }
 @media (max-width: 360px) { .guide-text { padding-inline: .5rem; } }
