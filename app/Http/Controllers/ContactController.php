@@ -63,7 +63,7 @@ class ContactController extends Controller
     protected function sendMetaAlert(string $details): bool
     {
         $response = Http::withToken(config('services.meta_whatsapp.access_token'))
-            ->post('https://graph.facebook.com/v20.0/' . config('services.meta_whatsapp.phone_number_id') . '/messages', [
+            ->post('https://graph.facebook.com/v21.0/' . config('services.meta_whatsapp.phone_number_id') . '/messages', [
                 'messaging_product' => 'whatsapp',
                 'to'                => config('services.meta_whatsapp.admin_number'),
                 'type'              => 'template',
