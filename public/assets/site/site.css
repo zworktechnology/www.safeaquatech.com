@@ -154,18 +154,19 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .served-list a { display: block; color: var(--navy); font: 400 clamp(1.15rem, 1.7vw, 1.45rem)/1.25 var(--serif); text-align: center; text-decoration: none; text-wrap: balance; transition: color .3s; }
 .served-list a:hover { color: var(--azure-dark); }
 .served-list a > span { display: block; }
-.niche { position: relative; isolation: isolate; aspect-ratio: 3 / 4; margin-bottom: 1.25rem; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--white); }
+.niche { position: relative; isolation: isolate; aspect-ratio: 3 / 4; margin-bottom: 1.25rem; overflow: hidden; border-radius: 50% 50% 28px 28px / 37.5% 37.5% 28px 28px; background: radial-gradient(75% 48% at 50% 42%, #fff 12%, rgb(255 255 255 / 0) 100%), linear-gradient(#a5dafb, #58b3f2); box-shadow: 0 24px 44px -20px rgb(7 104 180 / .5); transition: box-shadow .5s; }
 .niche::before {
-    content: ""; position: absolute; z-index: -1; left: 0; top: 64%; width: 200%; height: 100%;
-    background: linear-gradient(#b9e2fb, #5fb4ee 75%);
+    content: ""; position: absolute; z-index: -1; left: 0; top: 74%; width: 200%; height: 100%;
+    background: linear-gradient(#3fa4ee, #0768b4 38%);
     --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C50 -4 150 -4 200 12S350 28 400 12V24H0Z'/%3E%3C/svg%3E");
-    -webkit-mask: var(--wave-shape) 0 0 / 50% 24px repeat-x, linear-gradient(#000, #000) 0 20px / 100% 100% no-repeat;
-    mask: var(--wave-shape) 0 0 / 50% 24px repeat-x, linear-gradient(#000, #000) 0 20px / 100% 100% no-repeat;
+    -webkit-mask: var(--wave-shape) 0 0 / 50% 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat;
+    mask: var(--wave-shape) 0 0 / 50% 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat;
     transition: translate 1.3s var(--ease);
 }
-.niche img { position: absolute; left: 50%; bottom: 7%; width: auto; max-width: none; height: 80%; transform: translateX(-50%); transition: translate 1.1s var(--ease); }
+.niche img { position: absolute; left: 9%; bottom: 8%; width: 82%; height: auto; filter: drop-shadow(0 14px 14px rgb(7 13 59 / .38)); transition: translate 1.1s var(--ease), scale 1.1s var(--ease); }
 .served-list a:is(:hover, :focus-visible) .niche::before { translate: -50% -50%; }
-.served-list a:is(:hover, :focus-visible) img { translate: 0 -8px; }
+.served-list a:is(:hover, :focus-visible) img { translate: 0 -8px; scale: 1.04; }
+.served-list a:is(:hover, :focus-visible) .niche { box-shadow: 0 32px 54px -20px rgb(7 104 180 / .7); }
 
 /* About: photo with a card of water laid over it */
 .photo { overflow: hidden; }

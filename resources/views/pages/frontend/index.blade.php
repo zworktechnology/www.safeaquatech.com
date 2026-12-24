@@ -83,7 +83,7 @@
             <ul class="served-list">
                 @foreach ($services as $i => $service)
                     <li><a href="{{ route('service') }}#{{ Str::slug($service) }}">
-                        <span class="niche"><img src="{{ asset('assets/frontend/images/service/' . ($i + 1) . '.webp') }}" alt="" width="169" height="307" loading="lazy"></span>
+                        <span class="niche"><img src="{{ asset('assets/frontend/images/service/served-' . ($i + 1) . '.webp') }}" alt="" width="600" height="700" loading="lazy"></span>
                         <span>{{ $service }}</span>
                     </a></li>
                 @endforeach
