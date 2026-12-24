@@ -67,6 +67,7 @@
         b.addEventListener('click', function () {
             var box = document.createElement('div'), f = document.createElement('iframe');
             box.className = 'video';
+            box.style.background = 'url("' + b.querySelector('img').src + '") center / cover'; // cover stays until the player loads
             f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.youtube + '?autoplay=1&rel=0&playsinline=1&loop=1&playlist=' + b.dataset.youtube;
             f.referrerPolicy = 'strict-origin-when-cross-origin';
             f.title = b.getAttribute('aria-label');
