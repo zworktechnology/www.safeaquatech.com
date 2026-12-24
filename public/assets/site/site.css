@@ -123,6 +123,8 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .depth.open img { right: 24%; height: 78%; }
 .depth .wide { bottom: 11%; width: 88%; height: auto; transition: right .9s var(--ease), width .9s var(--ease); }
 .depth.open .wide { right: 25.5%; width: 46%; height: auto; }
+.depth .tall { bottom: 0; width: 84%; height: 64%; object-fit: contain; object-position: 50% 100%; transition: right .9s var(--ease), width .9s var(--ease), height .9s var(--ease); }
+.depth.open .tall { width: 44%; height: 86%; }
 .depth:nth-child(3) button, .depth:nth-child(3) p { color: var(--white); }
 .guide { display: grid; justify-items: center; gap: 1.5rem; padding-top: var(--section); text-align: center; }
 .guide h2 { max-width: 16em; }
@@ -611,6 +613,8 @@ div.video { border-radius: 0; }
     .depth p { width: auto; margin: .75rem 1.25rem 0; opacity: 1; visibility: visible; }
     .depth img, .depth.open img { position: static; height: 250px; margin: 1.25rem auto 0; translate: none; }
     .depth .wide, .depth.open .wide { width: min(100% - 2.5rem, 360px); height: auto; }
+    .depth .tall, .depth.open .tall { width: min(100% - 2.5rem, 250px); height: auto; }
+    .depth:has(.tall) { padding-bottom: 0; }
     .served-list { grid-template-columns: 1fr 1fr; }
     .about-photo { grid-area: 1 / 1 / 2 / -1; height: 84vw; }
     .about-card { grid-area: 2 / 1 / 3 / -1; margin: -3rem 1.25rem 0 0; }

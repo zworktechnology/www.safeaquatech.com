@@ -57,7 +57,7 @@
             <article class="depth">
                 <h3><button type="button" aria-expanded="false">Water Softeners</button></h3>
                 <p>Hard water can damage appliances and leave residue. Our <a href="{{ route('water-softener') }}">water softeners</a> eliminate these problems, providing soft, gentle water for your entire home.</p>
-                <img src="{{ asset('assets/frontend/images/service/water-softener.webp') }}" alt="" width="671" height="1220" loading="lazy">
+                <img class="tall" src="{{ asset('assets/frontend/images/service/softener-system.webp') }}" alt="" width="730" height="1152" loading="lazy">
             </article>
             <article class="depth">
                 <h3><button type="button" aria-expanded="false">Industrial Water Treatment Plants</button></h3>
