@@ -72,7 +72,7 @@
                     <p>Confused about how to choose the best water purifier for home? Our water purifier guide provides detailed insights to help you make an informed decision. From selecting the right reverse osmosis filter for home to understanding the benefits of a reverse osmosis plant, we cover it all.</p>
                     <a class="btn btn-primary" href="{{ route('water-purifiers') }}">Water purifier guide <x-site.icon name="arrow" /></a>
                 </div>
-                <img src="{{ asset('assets/frontend/img/ro-installation/1.webp') }}" alt="Technician fitting a water filter" width="740" height="493" loading="lazy">
+                <img src="{{ asset('assets/frontend/images/safe-aqua-tech-technician.webp') }}" alt="Safe Aqua Tech technician installing D Soft water filters on a house wall" width="864" height="1152" loading="lazy">
             </div>
         </div>
     </section>
