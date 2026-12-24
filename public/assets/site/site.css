@@ -95,10 +95,9 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .hero h1 span:first-child { grid-column: 1; text-align: right; padding-bottom: 1.1em; }
 .hero h1 span:last-child { grid-column: 3; padding-top: 1.1em; }
 .hero h1 sub { font-size: .5em; line-height: 0; vertical-align: -.2em; }
-.hero-product { grid-column: 2; grid-row: 1 / 3; width: 100%; filter: drop-shadow(14px 30px 26px rgb(7 60 110 / .3)); animation: float 9s ease-in-out infinite alternate; }
+.hero-product { grid-column: 2; grid-row: 1 / 3; width: 100%; filter: drop-shadow(14px 30px 26px rgb(7 60 110 / .3)); }
 .hero .lead { grid-column: 1; grid-row: 2; max-width: 27rem; color: var(--navy); }
 .hero .actions { grid-column: 3; grid-row: 2; justify-content: flex-end; }
-@keyframes float { from { translate: 0 -8px; rotate: -.6deg; } to { translate: 0 10px; rotate: .8deg; } }
 
 /* Figures */
 .stats { border-bottom: 1px solid var(--line); }

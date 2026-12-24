@@ -28,7 +28,9 @@
         <x-site.pool />
         <div class="hero-grid">
             <h1><span>H<sub>2</sub>O<br> At Its</span> <span>Purified<br> Form</span></h1>
-            <img class="hero-product" src="{{ asset('assets/frontend/images/hero-water-treatment.webp') }}" alt="Safe Aqua Tech D Soft water softeners and filters" width="1122" height="1255" fetchpriority="high">
+            <img class="hero-product" src="{{ asset('assets/frontend/images/hero-water-treatment.webp') }}"
+                srcset="{{ asset('assets/frontend/images/hero-water-treatment-420.webp') }} 420w, {{ asset('assets/frontend/images/hero-water-treatment-560.webp') }} 560w, {{ asset('assets/frontend/images/hero-water-treatment-700.webp') }} 700w, {{ asset('assets/frontend/images/hero-water-treatment-840.webp') }} 840w, {{ asset('assets/frontend/images/hero-water-treatment.webp') }} 1122w"
+                sizes="(max-width: 800px) min(84vw, 360px), clamp(270px, min(38vw, 66svh), 580px)" alt="Safe Aqua Tech D Soft water softeners and filters" width="1122" height="1255" fetchpriority="high">
             <p class="lead"><b>Welcome to Safe Aqua Tech</b><br>Embrace the Refreshing Difference. Elevate Your Hydration with Safe Aqua Tech's Premium Water purifier. Experience Purity in Every Sip</p>
             <div class="actions">
                 <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
