@@ -95,8 +95,8 @@
 
     <section class="section work">
         <div class="wrap work-grid">
-            <button class="video" type="button" data-youtube="1_wPYgXXRns" aria-label="Play the Safe Aqua Tech video">
-                <img src="{{ asset('assets/frontend/images/2.webp') }}" alt="" width="877" height="780" loading="lazy">
+            <button class="video" type="button" data-youtube="mQ3S2zU6BOo" aria-label="Play the video: How Sand Filtration Works">
+                <img src="{{ asset('assets/frontend/images/video-sand-filtration.webp') }}" alt="" width="720" height="1280" loading="lazy">
                 <span class="play"><x-site.icon name="play" /></span>
             </button>
             <div>

@@ -67,7 +67,8 @@
         b.addEventListener('click', function () {
             var box = document.createElement('div'), f = document.createElement('iframe');
             box.className = 'video';
-            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.youtube + '?autoplay=1';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.youtube + '?autoplay=1&rel=0&playsinline=1&loop=1&playlist=' + b.dataset.youtube;
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
             f.title = b.getAttribute('aria-label');
             f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             box.appendChild(f);
