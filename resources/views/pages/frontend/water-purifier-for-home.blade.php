@@ -47,13 +47,16 @@
             </div>
         </section>
 
-        <section>
-            <div class="wrap sheet deep">
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/water-purifier-for-home/2.webp') }}" alt="Family with home water purifiers" width="999" height="400" loading="lazy"></figure>
+        <section class="band">
+            <x-site.pool />
+            <x-site.waves />
+            <div class="wrap">
                 <div>
                     <p>Safe Aqua Tech is your trusted partner in providing clean and safe drinking water for households around the world. Our state-of-the-art water purifiers not only guarantee water purity but also contribute to a healthier and more sustainable future for your family and the environment. We take pride in offering installation and service to make your dream of owning a water purifier a hassle-free reality. With Safe Aqua Tech, you can enjoy the peace of mind that comes with having safe, clean water in your home, along with exceptional service and support. <a href="{{ route('contact') }}">Choose us</a> for your dream water purifier and experience a healthier and happier life.</p>
                 </div>
+                <figure><img src="{{ asset('assets/frontend/img/water-purifier-for-home/2.webp') }}" alt="Family with home water purifiers" width="999" height="400" loading="lazy"></figure>
             </div>
+            <x-site.waves />
         </section>
     </div>
 

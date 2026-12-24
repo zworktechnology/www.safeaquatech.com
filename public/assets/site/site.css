@@ -394,37 +394,14 @@ div.video { cursor: auto; }
 @keyframes appear { from { opacity: 0; transform: translateY(18px); } }
 
 /* Solution pages */
-.solution { --soft: 0 1px 2px rgb(11 20 87 / .05), 0 24px 50px -20px rgb(11 20 87 / .22); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3.5rem, 7vw, 6.5rem); padding-block: clamp(3.25rem, 6vw, 5.5rem) clamp(4.5rem, 9vw, 8rem); background: radial-gradient(60rem 34rem at 100% 36rem, #d3ecfc, transparent 70%), radial-gradient(56rem 34rem at 0 75%, #dce8ff, transparent 70%), #f4fafe; }
+.solution { --lens: clamp(320px, 35vw, 490px); position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3.5rem, 7vw, 6.5rem); padding-block: clamp(3.25rem, 6vw, 5.5rem) clamp(4.5rem, 9vw, 8rem); background: radial-gradient(60rem 34rem at 100% 36rem, #d3ecfc, transparent 70%), radial-gradient(56rem 34rem at 0 75%, #dce8ff, transparent 70%), #f4fafe; }
 .solution h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.14; }
-.sheet { display: grid; grid-template-columns: 1.08fr 1fr; padding: .85rem; border-radius: 34px; background: var(--white); box-shadow: var(--soft); }
-.sheet > div { display: grid; align-content: center; gap: 1.4rem; padding: clamp(1.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 3.75rem); }
-.sheet.flip { grid-template-columns: 1fr 1.08fr; }
-.sheet.flip > .photo { order: 2; }
-.sheet .lead { font-size: clamp(1.0625rem, 1.3vw, 1.175rem); }
-.solution section:has(> .sheet) + section:has(> .sheet) { margin-top: calc(clamp(3.5rem, 7vw, 6.5rem) * -1 + 1.75rem); }
-.sheet .photo { position: relative; min-height: clamp(320px, 34vw, 470px); border-radius: 24px; background: linear-gradient(160deg, var(--ice), #bfe3fb); }
-.sheet .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sheet .photo.fit { display: grid; place-items: center; padding: clamp(1rem, 2vw, 1.75rem); }
-.sheet .photo.fit img { position: static; width: auto; height: auto; max-height: 460px; border-radius: 16px; box-shadow: 0 18px 36px -16px rgb(11 20 87 / .35); }
-.sheet .photo.cut { background: var(--white); }
-.sheet .photo.cut::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #dff1fc, #b5dffb); mix-blend-mode: multiply; }
-.sheet .photo.cut img { padding: clamp(1rem, 2.5vw, 2.25rem); object-fit: contain; }
-.sheet:has(.slim) { grid-template-columns: minmax(0, 380px) 1fr; }
-.sheet.flip:has(.slim) { grid-template-columns: 1fr minmax(0, 380px); }
-.sheet .photo.slim { min-height: 400px; }
-.sheet.deep, .topics > div:only-child { color: #dcebfa; background: radial-gradient(40rem 28rem at 100% 0, rgb(143 208 251 / .38), transparent 70%), linear-gradient(130deg, var(--azure-dark), var(--navy) 80%); }
-.sheet.deep .photo:not(.cut) { background: rgb(255 255 255 / .1); }
-.sheet.deep p { font-size: clamp(1.0625rem, 1.3vw, 1.15rem); line-height: 1.7; }
-.sheet.deep :is(h2, a), .topics > div:only-child :is(h2, a) { color: var(--white); }
 .topics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
 .topics > div, .points li { grid-column: span 2; padding: clamp(1.5rem, 2.4vw, 2.1rem); border-radius: 28px; background: var(--white); box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 14px 34px -14px rgb(11 20 87 / .16); transition: translate .45s var(--ease), box-shadow .45s; }
 .topics > div:hover, .points li:not(.shot):hover { translate: 0 -6px; box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 28px 48px -16px rgb(11 20 87 / .28); }
 @media (min-width: 1081px) { .topics > div:nth-last-child(4):first-child, .topics > div:nth-last-child(4):first-child ~ div, .topics > div:nth-last-child(5):first-child, .topics > div:nth-last-child(5):first-child + div { grid-column: span 3; } }
 .topics .icon, .points .icon { width: 58px; height: 58px; padding: 15px; border-radius: 18px; color: var(--white); background: linear-gradient(140deg, #35a6f2, var(--azure-dark)); }
 .topics h2 { margin: 1.4rem 0 .75rem; font-size: clamp(1.4rem, 1.9vw, 1.7rem); line-height: 1.22; }
-.topics > div:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1.25fr; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); align-items: center; padding: clamp(2rem, 4.5vw, 4rem); border-radius: 34px; }
-.topics > div:only-child h2 { margin: 0; font-size: clamp(1.8rem, 2.9vw, 2.6rem); }
-.topics > div:only-child .icon { width: 76px; height: 76px; padding: 19px; border-radius: 24px; background: rgb(255 255 255 / .16); }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
 .points li { grid-column: auto; }
 .points h3 { margin: 1.3rem 0 .5rem; }
@@ -446,6 +423,69 @@ div.video { cursor: auto; }
     .points:has(> .shot:nth-last-child(4)) .icon { grid-row: auto; }
     .points:has(> .shot:nth-last-child(4)) h3 { align-self: center; margin: 0; }
     .points:has(> .shot:nth-last-child(4)) li:not(.shot) p { grid-column: 1 / -1; margin-top: 1rem; }
+}
+
+/* A round window with ripples, for a photo or a product standing in front of it */
+.lens { position: relative; width: var(--lens); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #fff, #cfebfc 46%, #86c9f6); }
+.lens::before, .lens::after { content: ""; position: absolute; inset: -6.5%; border: 1px solid rgb(11 127 216 / .34); border-radius: 50%; animation: swell 4s ease-in-out infinite alternate; }
+.lens::after { inset: -13%; border-color: rgb(11 127 216 / .17); animation-delay: -1.6s; }
+.lens img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.lens.pop img { scale: 1.04; border-radius: 0; object-fit: contain; filter: drop-shadow(0 22px 20px rgb(11 20 87 / .28)); }
+.lens.sunk img { position: absolute; bottom: 0; height: 108%; scale: 1; object-position: 50% 100%; clip-path: inset(0 round 0 0 calc(var(--lens) / 2) calc(var(--lens) / 2)); }
+@keyframes swell { to { scale: 1.035; } }
+
+/* The window stays put and changes picture while the texts beside it scroll by (.live is set by site.js) */
+.tour { display: grid; gap: clamp(4rem, 9vw, 6rem); }
+.tour > div { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.tour h2 { margin-bottom: 1.4rem; }
+.tour p { font-size: 1.125rem; line-height: 1.75; }
+@media (min-width: 801px) {
+    .tour.live { --row: max(70vh, var(--lens) * 1.16); grid-template: repeat(var(--stops), minmax(var(--row), auto)) / 1fr 1fr; gap: 0 clamp(2.5rem, 7vw, 7rem); }
+    .tour.live > div { display: contents; }
+    .tour.live > div > div { grid-column: 2; align-self: center; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+    .tour.live .lens { grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: calc(50vh + 42px - var(--lens) / 2); margin-block: calc((var(--row) - var(--lens)) / 2); opacity: 0; scale: .9; transition: opacity .6s, scale .8s var(--ease); }
+    .tour.live .lens.on { opacity: 1; scale: 1; }
+}
+
+/* A full-width band of deep water with a wave on both edges */
+.band { position: relative; isolation: isolate; overflow-x: clip; margin-block: calc(var(--wave) * .55); padding-block: clamp(2.5rem, 5vw, 4.5rem); color: #dcebfa; background: radial-gradient(52% 50% at 76% 50%, rgb(24 139 226 / .75), transparent), radial-gradient(46% 46% at 12% 54%, rgb(7 104 180 / .7), transparent), var(--navy); }
+.band > .pool { opacity: .5; mix-blend-mode: overlay; mask-image: linear-gradient(transparent, #000 30% 70%, transparent); }
+.band > .waves { bottom: calc(100% - 4px); fill: var(--navy); }
+.band > .waves:last-child { bottom: auto; top: calc(100% - 4px); rotate: 180deg; }
+.band > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.band :is(h2, a) { color: var(--white); }
+.band h2 { margin-bottom: 1.4rem; }
+.band p { font-size: clamp(1.0625rem, 1.35vw, 1.2rem); line-height: 1.75; }
+.band figure:not([class]) img { width: 100%; border-radius: 28px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .5); }
+.band .lens { --lens: clamp(280px, 31vw, 430px); }
+.band .lens::before { border-color: rgb(255 255 255 / .4); }
+.band .lens::after { border-color: rgb(255 255 255 / .2); }
+.band > .wrap:has(.rod) { grid-template-columns: .62fr 1fr; }
+.rod { position: relative; align-self: stretch; min-height: clamp(260px, 26vw, 360px); }
+.rod img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: clamp(400px, 42vw, 580px); translate: -50% -50%; rotate: 16deg; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .4)); }
+.solution:has(> .band:first-child) { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.solution:has(> .band:last-child) { padding-bottom: 0; }
+.band:last-child { margin-bottom: 0; }
+.solution:has(> .band:last-child) + .cta { padding-top: calc(var(--section) + var(--wave) * .7); }
+
+/* The services sit along one pipe with water running through it */
+.piped { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 8vw, 7.5rem); align-items: center; }
+.pipeline { margin-top: clamp(2rem, 3.5vw, 3rem); }
+.pipeline li { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 1.6rem; }
+.pipeline li:not(:last-child) { padding-bottom: clamp(2rem, 3.4vw, 2.9rem); }
+.pipeline li:not(:last-child)::before { content: ""; position: absolute; left: 30px; top: 60px; bottom: -8px; width: 12px; background: linear-gradient(90deg, rgb(11 20 87 / .16), transparent 35% 65%, rgb(11 20 87 / .16)), repeating-linear-gradient(#8fd0fb 0 18px, #35a6f2 34px 40px, #8fd0fb 56px) 0 0 / 100% 56px; animation: run 1.4s linear infinite; }
+.pipeline .icon { position: relative; z-index: 1; width: 72px; height: 72px; padding: 20px; border: 5px solid var(--white); border-radius: 50%; color: var(--white); background: linear-gradient(140deg, #35a6f2, var(--azure-dark)); box-shadow: 0 12px 26px -8px rgb(7 104 180 / .55); }
+.pipeline h3 { margin: .5rem 0 .4rem; }
+@keyframes run { to { background-position: 0 0, 0 56px; } }
+
+@media (max-width: 800px) {
+    .solution { --lens: min(300px, 72vw); }
+    .tour > div, .piped, .band > .wrap, .band > .wrap:has(.rod) { grid-template-columns: minmax(0, 1fr); }
+    .tour > div, .piped { gap: 3.5rem; }
+    .band .lens { --lens: min(270px, 68vw); margin-block: 1.5rem 2rem; }
+    .rod { min-height: 230px; }
+    .rod img { height: 400px; rotate: 62deg; }
+    .pipeline li { gap: 1.1rem; }
 }
 
 /* Top of a service page: the offer and the visit details sit in the water */
@@ -748,7 +788,7 @@ div.video { cursor: auto; }
     .stats dl { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 1.75rem 1rem; }
     .stats dl > div { flex-direction: column-reverse; gap: .2rem; }
     .stats dd { text-align: left; }
-    .opening, .pair, .work-grid, .lab, .needs, .checks, .covered, .contact-grid, .sheet.sheet, .points.points { grid-template-columns: minmax(0, 1fr); }
+    .opening, .pair, .work-grid, .lab, .needs, .checks, .covered, .contact-grid, .points.points { grid-template-columns: minmax(0, 1fr); }
     .depths { flex-direction: column; height: auto; }
     .depth, .depth.open { flex: none; min-height: 0; padding-bottom: 1.75rem; }
     .depth button::after { content: none; }
@@ -770,12 +810,7 @@ div.video { cursor: auto; }
     .lab-count { text-align: left; }
     .tubes { grid-template-columns: repeat(11, 1fr); }
     .needs img { height: 320px; margin-block: -3.5rem -2rem; }
-    .sheet.sheet > .photo { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
-    .sheet.sheet > .photo.fit { aspect-ratio: auto; }
-    .sheet { padding: .7rem; border-radius: 30px; }
-    .sheet > div { padding: 1.75rem 1.1rem 1.5rem; }
     .topics.topics > div, .points .shot.shot { grid-column: 1 / -1; }
-    .topics > div:only-child { grid-template-columns: 1fr; }
     .points .shot.shot { grid-row: auto; min-height: 0; aspect-ratio: 4 / 3; }
     .products, .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .service-grid { grid-template-columns: minmax(0, 1fr); }
@@ -822,7 +857,7 @@ div.video { cursor: auto; }
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
         .about-photo img { animation: drift linear both; animation-timeline: view(); }
-        .opening > *, .topics > div, .points li, .promises li, .service, .guide > *, .sheet {
+        .opening > *, .topics > div, .points li, .promises li, .service, .guide > * {
             animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 50%;
         }
     }

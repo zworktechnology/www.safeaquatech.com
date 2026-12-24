@@ -90,6 +90,19 @@
         }, { threshold: .6 }).observe(row);
     });
 
+    // Service tours: one round window changes picture as each text reaches the middle of the screen
+    if ('IntersectionObserver' in window) $$('.tour').forEach(function (tour) {
+        var lenses = $$('.lens', tour), texts = lenses.map(function (l) { return l.nextElementSibling; });
+        var show = function (n) { lenses.forEach(function (l, i) { l.classList.toggle('on', i === n); }); };
+        tour.style.setProperty('--stops', lenses.length);
+        tour.classList.add('live');
+        show(0);
+        var watcher = new IntersectionObserver(function (seen) {
+            seen.forEach(function (e) { if (e.isIntersecting) show(texts.indexOf(e.target)); });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        texts.forEach(function (t) { watcher.observe(t); });
+    });
+
     // Customer reviews: a looping row with the middle card lit up
     $$('.voice-wall').forEach(function (wall) {
         var cards = $$('figure', wall), nav = wall.nextElementSibling, dots = $$('.voice-dots button', nav);

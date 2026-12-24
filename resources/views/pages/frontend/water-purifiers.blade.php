@@ -47,14 +47,17 @@
             </div>
         </section>
 
-        <section>
-            <div class="wrap sheet deep">
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/water-purifiers/2.webp') }}" alt="Range of RO, UV and UF water purifiers" width="640" height="320" loading="lazy"></figure>
+        <section class="band">
+            <x-site.pool />
+            <x-site.waves />
+            <div class="wrap">
                 <div>
                     <h2>Long-term Health Investment</h2>
                     <p>Investing in water purifiers is an investment in long-term health. By safeguarding yourself and your family from waterborne contaminants, you're laying the foundation for a healthier future. Water purifiers are not just appliances; they are essential tools for preventive healthcare</p>
                 </div>
+                <figure><img src="{{ asset('assets/frontend/img/water-purifiers/2.webp') }}" alt="Range of RO, UV and UF water purifiers" width="640" height="320" loading="lazy"></figure>
             </div>
+            <x-site.waves />
         </section>
     </div>
 

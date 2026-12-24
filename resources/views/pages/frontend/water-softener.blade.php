@@ -12,14 +12,17 @@
         image="img/water-softener/2.webp" alt="Water softener units installed outdoors" width="1600" height="1102">At Safe Aqua Tech, we are dedicated to revolutionizing your water experience. As an authorized dealer of Alkara Water Softener, we offer premium solutions to tackle the challenges posed by hard water. With years of expertise in the industry, we pride ourselves on delivering top-quality products and unmatched customer service.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap topics">
+        <section class="band">
+            <x-site.pool />
+            <x-site.waves />
+            <div class="wrap">
+                <figure class="rod"><img src="{{ asset('assets/frontend/images/service/water-softener.webp') }}" alt="Alkara water conditioner tube" width="671" height="1220" loading="lazy"></figure>
                 <div>
-                    <x-site.icon name="waves" />
                     <h2>Why Choose Water Softener Solutions?</h2>
-                    <div><p>Say goodbye to the hassles of dealing with hard water. Our range of water softeners is designed to efficiently remove minerals such as calcium and magnesium, which cause limescale buildup and other issues. Enjoy softer, smoother water for bathing, cleaner dishes, and extended appliance lifespan with our <a href="{{ route('soft-water-conditioner') }}">hard water softener</a> systems.</p></div>
+                    <p>Say goodbye to the hassles of dealing with hard water. Our range of water softeners is designed to efficiently remove minerals such as calcium and magnesium, which cause limescale buildup and other issues. Enjoy softer, smoother water for bathing, cleaner dishes, and extended appliance lifespan with our <a href="{{ route('soft-water-conditioner') }}">hard water softener</a> systems.</p>
                 </div>
             </div>
+            <x-site.waves />
         </section>
 
         <section>
@@ -37,21 +40,20 @@
         </section>
 
         <section>
-            <div class="wrap sheet flip">
-                <figure class="photo slim"><img src="{{ asset('assets/frontend/img/water-softener/4.webp') }}" alt="Water softener vessel" width="341" height="443" loading="lazy"></figure>
+            <div class="wrap tour">
                 <div>
-                    <h2>Our Range of Water Softener Solutions</h2>
-                    <p>Explore our diverse selection of water softener systems tailored to meet your specific needs and budget. Whether you require a compact solution for a small household or a commercial-grade system for industrial applications, we have you covered. Discover the perfect hard water softener to transform the quality of your water and enhance your daily life.</p>
+                    <figure class="lens pop sunk"><img src="{{ asset('assets/frontend/images/service/softener-system.webp') }}" alt="Water softener vessel with its filter and salt tank" width="730" height="1152" loading="lazy"></figure>
+                    <div>
+                        <h2>Our Range of Water Softener Solutions</h2>
+                        <p>Explore our diverse selection of water softener systems tailored to meet your specific needs and budget. Whether you require a compact solution for a small household or a commercial-grade system for industrial applications, we have you covered. Discover the perfect hard water softener to transform the quality of your water and enhance your daily life.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="wrap sheet">
-                <figure class="photo slim"><img src="{{ asset('assets/frontend/img/water-softener/3.webp') }}" alt="Water softener filter housing" width="250" height="250" loading="lazy"></figure>
                 <div>
-                    <h2>Expert Installation and Support</h2>
-                    <p>Our team of skilled professionals is committed to ensuring seamless installation and ongoing support for your water softener system. Count on us to provide expert guidance, maintenance services, and troubleshooting assistance to keep your water softener running smoothly for years to come.</p>
+                    <figure class="lens"><img src="{{ asset('assets/frontend/images/safe-aqua-tech-technician.webp') }}" alt="Safe Aqua Tech technician fitting a water softener system" width="864" height="1152" loading="lazy"></figure>
+                    <div>
+                        <h2>Expert Installation and Support</h2>
+                        <p>Our team of skilled professionals is committed to ensuring seamless installation and ongoing support for your water softener system. Count on us to provide expert guidance, maintenance services, and troubleshooting assistance to keep your water softener running smoothly for years to come.</p>
+                    </div>
                 </div>
             </div>
         </section>

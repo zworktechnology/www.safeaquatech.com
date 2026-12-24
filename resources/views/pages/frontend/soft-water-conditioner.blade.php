@@ -37,14 +37,17 @@
             </div>
         </section>
 
-        <section>
-            <div class="wrap sheet deep">
-                <figure class="photo"><img src="{{ asset('assets/frontend/img/soft-water-conditioner/2.webp') }}" alt="Water conditioner installed on a rooftop" width="500" height="500" loading="lazy"></figure>
+        <section class="band">
+            <x-site.pool />
+            <x-site.waves />
+            <div class="wrap">
                 <div>
                     <h2>Transform Your Water Quality Today</h2>
                     <p>Ready to experience the benefits of soft, luxurious water? Discover the difference that Safe Aqua Tech's soft water conditioner solutions can make in your home or business. <a href="{{ route('water-softener') }}">Say goodbye to hard water hassles</a> and hello to a new era of water quality excellence with Safe Aqua Tech.</p>
                 </div>
+                <figure class="lens"><img src="{{ asset('assets/frontend/img/soft-water-conditioner/2.webp') }}" alt="Water conditioner installed on a rooftop" width="500" height="500" loading="lazy"></figure>
             </div>
+            <x-site.waves />
         </section>
     </div>
 

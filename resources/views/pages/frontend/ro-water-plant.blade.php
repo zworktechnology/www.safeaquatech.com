@@ -26,14 +26,25 @@
         </section>
 
         <section>
-            <div class="wrap">
-                <h2>Our Range of Services</h2>
-                <ul class="points">
-                    <li class="shot"><figure class="photo"><img src="{{ asset('assets/frontend/img/ro-water-plant/3.webp') }}" alt="RO water plant with a softener vessel" width="500" height="375" loading="lazy"></figure></li>
-                    <li><x-site.icon name="wrench" /><h3>Installation</h3><p>Let us handle the installation of your RO water plant with precision and expertise, ensuring optimal performance from day one.</p></li>
-                    <li><x-site.icon name="clock" /><h3>Maintenance</h3><p>Regular maintenance is crucial for the longevity and efficiency of your RO water plant. Count on us for comprehensive maintenance services to keep your system running smoothly.</p></li>
-                    <li><x-site.icon name="check" /><h3>Repairs</h3><p>In the event of any issues or malfunctions, our prompt and efficient repair services will have your RO water plant back up and running in no time.</p></li>
-                </ul>
+            <div class="wrap piped">
+                <figure class="lens pop"><img src="{{ asset('assets/frontend/images/service/industrial-plant.webp') }}" alt="RO water plant with a softener vessel" width="893" height="721" loading="lazy"></figure>
+                <div>
+                    <h2>Our Range of Services</h2>
+                    <ul class="pipeline">
+                        <li>
+                            <x-site.icon name="wrench" />
+                            <div><h3>Installation</h3><p>Let us handle the installation of your RO water plant with precision and expertise, ensuring optimal performance from day one.</p></div>
+                        </li>
+                        <li>
+                            <x-site.icon name="clock" />
+                            <div><h3>Maintenance</h3><p>Regular maintenance is crucial for the longevity and efficiency of your RO water plant. Count on us for comprehensive maintenance services to keep your system running smoothly.</p></div>
+                        </li>
+                        <li>
+                            <x-site.icon name="check" />
+                            <div><h3>Repairs</h3><p>In the event of any issues or malfunctions, our prompt and efficient repair services will have your RO water plant back up and running in no time.</p></div>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
     </div>
