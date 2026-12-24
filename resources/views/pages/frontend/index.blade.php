@@ -65,10 +65,15 @@
                 <img class="wide" src="{{ asset('assets/frontend/images/service/industrial-plant.webp') }}" alt="" width="893" height="721" loading="lazy">
             </article>
         </div>
-        <div class="wrap guide">
-            <h2>Expert Guidance on Choosing Water Purifiers</h2>
-            <p>Confused about how to choose the best water purifier for home? Our water purifier guide provides detailed insights to help you make an informed decision. From selecting the right reverse osmosis filter for home to understanding the benefits of a reverse osmosis plant, we cover it all.</p>
-            <a class="link" href="{{ route('water-purifiers') }}">Water purifier guide</a>
+        <div class="wrap">
+            <div class="guide">
+                <div class="guide-text">
+                    <h2>Expert Guidance on Choosing Water Purifiers</h2>
+                    <p>Confused about how to choose the best water purifier for home? Our water purifier guide provides detailed insights to help you make an informed decision. From selecting the right reverse osmosis filter for home to understanding the benefits of a reverse osmosis plant, we cover it all.</p>
+                    <a class="btn btn-primary" href="{{ route('water-purifiers') }}">Water purifier guide <x-site.icon name="arrow" /></a>
+                </div>
+                <img src="{{ asset('assets/frontend/img/ro-installation/1.webp') }}" alt="Technician fitting a water filter" width="740" height="493" loading="lazy">
+            </div>
         </div>
     </section>
 

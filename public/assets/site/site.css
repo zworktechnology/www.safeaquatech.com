@@ -126,9 +126,22 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 .depth .tall { bottom: 0; width: 84%; height: 64%; object-fit: contain; object-position: 50% 100%; transition: right .9s var(--ease), width .9s var(--ease), height .9s var(--ease); }
 .depth.open .tall { width: 44%; height: 86%; }
 .depth:nth-child(3) button, .depth:nth-child(3) p { color: var(--white); }
-.guide { display: grid; justify-items: center; gap: 1.5rem; padding-top: var(--section); text-align: center; }
-.guide h2 { max-width: 16em; }
-.guide p { max-width: 44rem; }
+.guide {
+    display: grid; grid-template-columns: 1.05fr 1fr; margin-top: clamp(3.5rem, 7vw, 6.5rem); padding: 12px; border-radius: 32px;
+    background: radial-gradient(30rem 22rem at 0 100%, #bfe2fa, transparent 75%), linear-gradient(120deg, #eef8fe, #dcebff);
+    box-shadow: 0 1px 2px rgb(11 20 87 / .05), 0 24px 50px -24px rgb(11 20 87 / .28);
+}
+.guide-text { display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding: clamp(2rem, 4.5vw, 4.25rem) clamp(1.5rem, 4vw, 4rem); }
+.guide h2 { font-size: clamp(2.1rem, 3.5vw, 3.3rem); line-height: 1.12; text-wrap: balance; }
+.guide p { max-width: 36rem; }
+.guide .btn { margin-top: .6rem; padding: .45rem .5rem .45rem 1.6rem; }
+.guide .btn .icon { width: 42px; height: 42px; margin-left: .9rem; padding: 11px; border-radius: 50%; color: var(--navy); background: var(--white); transition: translate .3s var(--ease); }
+.guide .btn:hover .icon { translate: 3px 0; }
+.guide img { width: 100%; height: 100%; min-height: clamp(340px, 34vw, 480px); object-fit: cover; object-position: 75% 50%; border-radius: 22px; }
+@media (max-width: 900px) {
+    .guide { grid-template-columns: 1fr; }
+    .guide img { order: -1; height: auto; min-height: 0; max-height: 400px; aspect-ratio: 3 / 2; object-position: 50% 30%; }
+}
 
 /* Services: products in arches that fill with water */
 .served { background: var(--mist); }
