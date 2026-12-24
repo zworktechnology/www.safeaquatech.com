@@ -87,15 +87,15 @@ a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-off
 /* Home hero: the headline parts around the product */
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero-grid {
-    display: grid; grid-template-columns: 1fr clamp(250px, 24vw, 350px) 1fr; grid-template-rows: 1fr auto; column-gap: clamp(1.5rem, 3.5vw, 4rem); align-items: center;
+    display: grid; grid-template-columns: 1fr clamp(270px, min(38vw, 66svh), 580px) 1fr; grid-template-rows: 1fr auto; column-gap: clamp(1rem, 2.2vw, 2.5rem); align-items: center;
     width: min(100% - 3rem, 1500px); min-height: max(640px, 100svh); margin-inline: auto; padding: 110px 0 clamp(2.5rem, 5vw, 4rem);
 }
 .hero h1 { display: contents; }
-.hero h1 span { grid-row: 1; font-size: clamp(4rem, 8.6vw, 8.6rem); line-height: .98; letter-spacing: -.03em; }
+.hero h1 span { grid-row: 1; font-size: clamp(3.6rem, 7.6vw, 7.6rem); line-height: .98; letter-spacing: -.03em; }
 .hero h1 span:first-child { grid-column: 1; text-align: right; padding-bottom: 1.1em; }
 .hero h1 span:last-child { grid-column: 3; padding-top: 1.1em; }
 .hero h1 sub { font-size: .5em; line-height: 0; vertical-align: -.2em; }
-.hero-product { grid-column: 2; grid-row: 1 / 3; width: 100%; filter: drop-shadow(26px 60px 34px rgb(7 60 110 / .42)); animation: float 9s ease-in-out infinite alternate; }
+.hero-product { grid-column: 2; grid-row: 1 / 3; width: 100%; filter: drop-shadow(14px 30px 26px rgb(7 60 110 / .3)); animation: float 9s ease-in-out infinite alternate; }
 .hero .lead { grid-column: 1; grid-row: 2; max-width: 27rem; color: var(--navy); }
 .hero .actions { grid-column: 3; grid-row: 2; justify-content: flex-end; }
 @keyframes float { from { translate: 0 -8px; rotate: -.6deg; } to { translate: 0 10px; rotate: .8deg; } }
@@ -598,7 +598,7 @@ div.video { border-radius: 0; }
     .hero h1 span { display: inline; padding: 0 !important; font-size: clamp(3.3rem, 15.5vw, 6rem); }
     .hero h1 span:first-child br, .hero h1 span:last-child br { display: none; }
     .hero-product, .hero .lead, .hero .actions { grid-column: 1; grid-row: auto; }
-    .hero-product { width: 210px; }
+    .hero-product { width: min(84vw, 360px); }
     .hero .actions { justify-content: center; }
     .stats dl { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 1.75rem 1rem; }
     .stats dl > div { flex-direction: column-reverse; gap: .2rem; }
