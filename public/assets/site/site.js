@@ -11,6 +11,24 @@
         onScroll();
     }
 
+    // Back to top: shows after the first screen, and its water level follows the scroll
+    var up = document.querySelector('.to-top');
+    if (up) {
+        var fill = function () {
+            var end = document.documentElement.scrollHeight - window.innerHeight;
+            up.classList.toggle('show', window.scrollY > window.innerHeight * .7);
+            up.style.setProperty('--level', end > 0 ? Math.min(1, window.scrollY / end).toFixed(3) : 0);
+        };
+        window.addEventListener('scroll', fill, { passive: true });
+        window.addEventListener('resize', fill);
+        fill();
+        up.addEventListener('click', function (e) {
+            window.scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
+            // Keyboard users carry on from the top of the page
+            if (e.detail === 0) document.querySelector('.logo').focus({ preventScroll: true });
+        });
+    }
+
     // Full-screen menu
     var toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
     var setNav = function (open) {

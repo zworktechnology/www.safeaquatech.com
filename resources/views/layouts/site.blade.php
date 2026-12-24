@@ -132,6 +132,7 @@
         </div>
     </footer>
 
+    <button class="to-top" type="button" aria-label="Back to top"><x-site.icon name="arrow" /></button>
     <a class="float-wa" href="{{ $whatsapp }}" target="_blank" rel="noopener" aria-label="Chat On WhatsApp"><x-site.icon name="whatsapp" /></a>
 
     <script src="{{ asset('assets/site/site.js') }}?v={{ filemtime(public_path('assets/site/site.js')) }}" defer></script>
