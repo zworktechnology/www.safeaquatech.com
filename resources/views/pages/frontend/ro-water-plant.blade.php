@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/ro-water-plant/3.webp')
 
 @section('content')
-    <x-site.page-hero title="RO Water Plant" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="RO Water Plant" heading="Your Trusted Source for Clean Water Solutions"
+        image="img/ro-water-plant/1.webp" alt="RO water plant installation" width="1500" height="1500">At Safe Aqua Tech, we are dedicated to providing <a href="{{ route('service') }}">cutting-edge solutions</a> for clean and safe water. Our expertise lies in RO water plant technology, ensuring that you have access to the purest form of water for your residential or commercial needs.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Your Trusted Source for Clean Water Solutions</h2>
-                    <p class="lead">At Safe Aqua Tech, we are dedicated to providing <a href="{{ route('service') }}">cutting-edge solutions</a> for clean and safe water. Our expertise lies in RO water plant technology, ensuring that you have access to the purest form of water for your residential or commercial needs.</p>
-                </div>
-                <figure class="photo"><img src="{{ asset('assets/frontend/img/ro-water-plant/1.webp') }}" alt="RO water plant installation" width="1500" height="1500"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap">
                 <h2>Why Choose Our RO Water Plant Services?</h2>

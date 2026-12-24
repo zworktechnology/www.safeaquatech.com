@@ -8,32 +8,8 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/ro-installation/1.webp')
 
 @section('content')
-    <section class="page-hero install">
-        <x-site.pool />
-        <div class="wrap">
-            <div>
-                <nav class="crumbs" aria-label="Breadcrumb">
-                    <a href="{{ route('index') }}">Home</a>
-                    <a href="{{ route('service') }}">Services</a>
-                    <span aria-current="page">RO Installation</span>
-                </nav>
-                <h1>RO Installation</h1>
-                <p class="lead">At Safe Aqua Tech, our team is dedicated to providing excellence in the installation of <a href="{{ route('water-purifiers') }}">water purifiers</a> and service. With our expertise and commitment to customer satisfaction, you can trust us to deliver the highest quality solutions for your water purification needs.</p>
-                <div class="actions">
-                    <a class="btn btn-primary" href="{{ route('contact') }}">Contact Us</a>
-                    <a class="link" href="tel:+919344330043">+91 93443 30043</a>
-                </div>
-            </div>
-            <div class="visit">
-                <img src="{{ asset('assets/frontend/img/ro-installation/1.webp') }}" alt="Technician installing a water purifier" width="740" height="493" fetchpriority="high">
-                <ul>
-                    <li><x-site.icon name="pin" />Mannarpuram, Tiruchirapalli</li>
-                    <li><x-site.icon name="clock" />Mon - Sat - 10.00 am - 7.00 pm</li>
-                </ul>
-            </div>
-        </div>
-        <x-site.waves class="shallows" />
-    </section>
+    <x-site.service-hero title="RO Installation"
+        image="img/ro-installation/1.webp" alt="Technician installing a water purifier" width="740" height="493">At Safe Aqua Tech, our team is dedicated to providing excellence in the installation of <a href="{{ route('water-purifiers') }}">water purifiers</a> and service. With our expertise and commitment to customer satisfaction, you can trust us to deliver the highest quality solutions for your water purification needs.</x-site.service-hero>
 
     <div class="solution">
         <section class="wrap">

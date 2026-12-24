@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/water-filter/2.webp')
 
 @section('content')
-    <x-site.page-hero title="Water Filter for Home" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Water Filter for Home" heading="Importance of Water Filter for your Home"
+        image="img/water-filter/3.webp" alt="Water filter system for home" width="600" height="320" fit="whole">Water is the essence of life, but not all water sources are created equal. In today's world, where water quality concerns are becoming more prominent, the need for reliable and efficient water filters for home is paramount. Safe Aqua Tech, a trusted name in water filtration solutions, understands the significance of clean and safe drinking water. In this article, we'll explore the importance of water filters for home and how <a href="{{ route('index') }}">Safe Aqua Tech</a> is leading the way in ensuring the health and well-being of your family.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Importance of Water Filter for your Home</h2>
-                    <p class="lead">Water is the essence of life, but not all water sources are created equal. In today's world, where water quality concerns are becoming more prominent, the need for reliable and efficient water filters for home is paramount. Safe Aqua Tech, a trusted name in water filtration solutions, understands the significance of clean and safe drinking water. In this article, we'll explore the importance of water filters for home and how <a href="{{ route('index') }}">Safe Aqua Tech</a> is leading the way in ensuring the health and well-being of your family.</p>
-                </div>
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/water-filter/3.webp') }}" alt="Water filter system for home" width="600" height="320"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap topics">
                 <div>

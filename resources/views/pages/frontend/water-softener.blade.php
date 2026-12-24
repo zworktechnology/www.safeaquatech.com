@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/water-softener/2.webp')
 
 @section('content')
-    <x-site.page-hero title="Water Softener" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Water Softener" heading="Your Trusted Water Softener Solutions Provider"
+        image="img/water-softener/2.webp" alt="Water softener units installed outdoors" width="1600" height="1102">At Safe Aqua Tech, we are dedicated to revolutionizing your water experience. As an authorized dealer of Alkara Water Softener, we offer premium solutions to tackle the challenges posed by hard water. With years of expertise in the industry, we pride ourselves on delivering top-quality products and unmatched customer service.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Your Trusted Water Softener Solutions Provider</h2>
-                    <p class="lead">At Safe Aqua Tech, we are dedicated to revolutionizing your water experience. As an authorized dealer of Alkara Water Softener, we offer premium solutions to tackle the challenges posed by hard water. With years of expertise in the industry, we pride ourselves on delivering top-quality products and unmatched customer service.</p>
-                </div>
-                <figure class="photo"><img src="{{ asset('assets/frontend/img/water-softener/2.webp') }}" alt="Water softener units installed outdoors" width="1600" height="1102"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap topics">
                 <div>

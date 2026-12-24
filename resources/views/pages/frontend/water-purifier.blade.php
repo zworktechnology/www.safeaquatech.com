@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/blog-page/1.webp')
 
 @section('content')
-    <x-site.page-hero title="Water Purifier" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Water Purifier" heading="Importance of Water Purifier"
+        image="img/blog-page/1.webp" alt="What a water purifier removes" width="400" height="450" fit="tall">A water purifier for home is a must-have appliance to ensure clean and safe drinking water. With its advanced filtration technologies, it removes impurities and contaminants from your tap water, providing you with pure and healthy water right in your own kitchen. Investing in a <a href="{{ route('water-purifier-for-home') }}">water purifier for home</a> offers convenience, cost savings, and peace of mind. Say goodbye to the hassle of buying bottled water and enjoy the benefits of having clean water at your fingertips. With a water purifier for home, you can take control of your water quality and ensure the health and safety of you and your family.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Importance of Water Purifier</h2>
-                    <p class="lead">A water purifier for home is a must-have appliance to ensure clean and safe drinking water. With its advanced filtration technologies, it removes impurities and contaminants from your tap water, providing you with pure and healthy water right in your own kitchen. Investing in a <a href="{{ route('water-purifier-for-home') }}">water purifier for home</a> offers convenience, cost savings, and peace of mind. Say goodbye to the hassle of buying bottled water and enjoy the benefits of having clean water at your fingertips. With a water purifier for home, you can take control of your water quality and ensure the health and safety of you and your family.</p>
-                </div>
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/blog-page/1.webp') }}" alt="What a water purifier removes" width="400" height="450"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap sheet">
                 <figure class="photo cut"><img src="{{ asset('assets/frontend/img/water-purifier/1.webp') }}" alt="Domestic water purifiers" width="400" height="350" loading="lazy"></figure>

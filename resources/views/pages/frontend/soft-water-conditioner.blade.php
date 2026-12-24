@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/soft-water-conditioner/1.webp')
 
 @section('content')
-    <x-site.page-hero title="Soft Water Conditioner" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Soft Water Conditioner" heading="Discover the Benefits of Soft Water Conditioning"
+        image="img/soft-water-conditioner/1.webp" alt="Alkara soft water conditioners" width="1715" height="1343" fit="cut">Experience the difference in water quality with Safe Aqua Tech's advanced soft water conditioner solutions. Hard water can cause a multitude of issues, from scale buildup in pipes and appliances to dry skin and dull hair. Our state-of-the-art water conditioner systems effectively combat these problems, <a href="{{ route('water-softener') }}">providing you with soft</a>, luxurious water throughout your home or business.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Discover the Benefits of Soft Water Conditioning</h2>
-                    <p class="lead">Experience the difference in water quality with Safe Aqua Tech's advanced soft water conditioner solutions. Hard water can cause a multitude of issues, from scale buildup in pipes and appliances to dry skin and dull hair. Our state-of-the-art water conditioner systems effectively combat these problems, <a href="{{ route('water-softener') }}">providing you with soft</a>, luxurious water throughout your home or business.</p>
-                </div>
-                <figure class="photo cut"><img src="{{ asset('assets/frontend/img/soft-water-conditioner/1.webp') }}" alt="Alkara soft water conditioners" width="1715" height="1343"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap topics">
                 <div>

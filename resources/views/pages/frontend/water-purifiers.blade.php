@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/water-purifiers/1.webp')
 
 @section('content')
-    <x-site.page-hero title="Water Purifiers" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Water Purifiers" heading="Importance of Water Purifiers"
+        image="img/water-purifiers/1.webp" alt="How a water purifier works" width="800" height="400" fit="whole">In a world where the quality of water can directly impact your health, water purifiers have emerged as indispensable <a href="{{ route('water-purifier-for-home') }}">guardians of purity</a>. Join us as we delve into the significance of water purifiers, understanding why these essential appliances are key to unlocking a healthier, safer lifestyle.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>Importance of Water Purifiers</h2>
-                    <p class="lead">In a world where the quality of water can directly impact your health, water purifiers have emerged as indispensable <a href="{{ route('water-purifier-for-home') }}">guardians of purity</a>. Join us as we delve into the significance of water purifiers, understanding why these essential appliances are key to unlocking a healthier, safer lifestyle.</p>
-                </div>
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/water-purifiers/1.webp') }}" alt="How a water purifier works" width="800" height="400"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap topics">
                 <div>

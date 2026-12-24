@@ -8,19 +8,10 @@
 @section('og_image', 'https://www.safeaquatech.com/assets/frontend/img/water-purifier-for-home/2.webp')
 
 @section('content')
-    <x-site.page-hero title="Water Purifier for Home" parent="Services" :parentUrl="route('service')" />
+    <x-site.service-hero title="Water Purifier for Home" heading="We Prioritize Your Health"
+        image="img/water-purifier-for-home/1.webp" alt="Percentage of water in the human body" width="640" height="320" fit="whole">Clean and safe drinking water is a cornerstone of a healthy life. In an age where water quality is increasingly a concern, having a reliable water purifier for home is essential. At <a href="{{ route('index') }}">Safe Aqua Tech</a>, we understand the importance of ensuring your family has access to safe and pure drinking water. In this article, we'll delve into the significance of water purifiers for home and how we, Safe Aqua Tech, go the extra mile to provide installation and service for your dream water purifiers.</x-site.service-hero>
 
     <div class="solution">
-        <section>
-            <div class="wrap sheet intro">
-                <div>
-                    <h2>We Prioritize Your Health</h2>
-                    <p class="lead">Clean and safe drinking water is a cornerstone of a healthy life. In an age where water quality is increasingly a concern, having a reliable water purifier for home is essential. At <a href="{{ route('index') }}">Safe Aqua Tech</a>, we understand the importance of ensuring your family has access to safe and pure drinking water. In this article, we'll delve into the significance of water purifiers for home and how we, Safe Aqua Tech, go the extra mile to provide installation and service for your dream water purifiers.</p>
-                </div>
-                <figure class="photo fit"><img src="{{ asset('assets/frontend/img/water-purifier-for-home/1.webp') }}" alt="Percentage of water in the human body" width="640" height="320"></figure>
-            </div>
-        </section>
-
         <section>
             <div class="wrap topics">
                 <div>
