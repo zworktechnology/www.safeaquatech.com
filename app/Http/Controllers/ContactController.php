@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 
 class ContactController extends Controller
@@ -49,21 +50,23 @@ class ContactController extends Controller
             'Source: Contact Us Form',
         ]));
 
-        $sent = $this->sendMetaAlert($details);
-
-        if (! $sent) {
-            return redirect()->back()->withInput()->withErrors([
-                'submit' => 'Sorry, we could not process your request. Please try again.',
-            ]);
+        // The enquiry is already saved, so a failed alert is logged and never shown to the customer
+        try {
+            $this->sendMetaAlert($details, $data->id);
+        } catch (\Throwable $e) {
+            Log::error('WhatsApp alert failed for contact enquiry', ['contact_id' => $data->id, 'error' => $e->getMessage()]);
         }
 
         return redirect()->route('redirect');
     }
 
-    protected function sendMetaAlert(string $details): bool
+    protected function sendMetaAlert(string $details, int $contactId): void
     {
-        $response = Http::withToken(config('services.meta_whatsapp.access_token'))
-            ->post('https://graph.facebook.com/v20.0/' . config('services.meta_whatsapp.phone_number_id') . '/messages', [
+        // WhatsApp rejects template text with line breaks, tabs or long runs of spaces
+        $details = trim(preg_replace('/\s+/u', ' ', $details) ?? $details);
+
+        $response = Http::withToken(config('services.meta_whatsapp.access_token'))->timeout(10)
+            ->post('https://graph.facebook.com/v21.0/' . config('services.meta_whatsapp.phone_number_id') . '/messages', [
                 'messaging_product' => 'whatsapp',
                 'to'                => config('services.meta_whatsapp.admin_number'),
                 'type'              => 'template',
@@ -81,6 +84,12 @@ class ContactController extends Controller
                 ],
             ]);
 
-        return $response->successful();
+        if (! $response->successful()) {
+            Log::error('WhatsApp alert failed for contact enquiry', [
+                'contact_id' => $contactId,
+                'status'     => $response->status(),
+                'error'      => $response->json('error.message'),
+            ]);
+        }
     }
 }

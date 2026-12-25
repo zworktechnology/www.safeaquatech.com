@@ -97,11 +97,11 @@
                         <a href="#">Mannarpuram, Tiruchirapalli, Tamil Nadu</a>
                     </div>
                     <div class="head-social-icon ml-auto">
-                        <a href="https://www.facebook.com/safeaquatech.tpj" target="_blank"> <i
+                        <a href="https://www.facebook.com/safeaquatech.official" target="_blank"> <i
                                 class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/safeaquatech.tpj" target="_blank"><i
+                        <a href="https://www.instagram.com/safeaquatech.official/" target="_blank"><i
                                 class="fab fa-instagram"></i></a>
-                        <a href="https://www.youtube.com/@safeaquatech_tpj" target="_blank"><i
+                        <a href="https://www.youtube.com/@safeaquatech.official" target="_blank"><i
                                 class="fab fa-youtube"></i></a>
                     </div>
                 </div>

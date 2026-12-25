@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- App favicon -->
-<link rel="shortcut icon" href="/assets/frontend/image/logo/black-logo-2.png">
+<link rel="shortcut icon" href="{{ asset('assets/frontend/images/favlogo.webp') }}">
 
 <!-- Bootstrap Css -->
 <link href="{{ asset('assets/backend/css/bootstrap.min.css') }}" id="bootstrap-style" rel="stylesheet" type="text/css">

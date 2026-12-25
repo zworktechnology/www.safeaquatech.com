@@ -2069,7 +2069,7 @@
             </div>
             <!-- Invisible Turnstile — only executes when submitForm() calls turnstile.execute() -->
             <div id="turnstile-widget" class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}"
-              data-size="invisible" data-execution="execute" data-callback="onTurnstileSuccess"
+              data-size="flexible" data-appearance="interaction-only" data-execution="execute" data-callback="onTurnstileSuccess"
               data-error-callback="onTurnstileError" data-expired-callback="onTurnstileExpired">
             </div>
             <button class="submit-btn" onclick="submitForm()" id="gads-submit-btn" disabled>Book My Free Water Test →</button>
