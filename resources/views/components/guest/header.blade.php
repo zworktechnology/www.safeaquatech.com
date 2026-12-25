@@ -43,7 +43,7 @@
 
     <script src='https://www.google.com/recaptcha/api.js'></script>
 
-     @turnstileScripts()
+     <x-turnstile.scripts />
     <!-- Google Tag Manager -->
     <script>
         (function(w, d, s, l, i) {
